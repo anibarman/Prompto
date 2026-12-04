@@ -1,2 +1,0 @@
-# Prompto
-Prompt Maker
