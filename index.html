@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="application-name" content="Prompto 4.0 — Kinetix Biomechanical Pose &amp; Wardrobe Studio" />
-  <meta name="generator" content="Prompto 4.0 — Audited &amp; Re-Architected 3D Fashion Studio &amp; Camera-Locked Prompt Engine" />
-  <meta name="description" content="Prompto 4.0 — Interactive 3D fashion &amp; biomechanical pose studio, Kinetix 19-bone auto-rigging, parametric anatomy &amp; wardrobe configurator, persistent FBX/GLB/OBJ asset manager, and camera-locked multi-engine prompt compiler." />
-  <meta property="og:title" content="Prompto 4.0 — Kinetix Biomechanical Pose &amp; Wardrobe Studio" />
+  <meta name="application-name" content="Prompto 4.1 — Kinetix Biomechanical Pose &amp; Wardrobe Studio" />
+  <meta name="generator" content="Prompto 4.1 — Logic &amp; Import Validation Update" />
+  <meta name="description" content="Prompto 4.1 — Interactive 3D fashion &amp; biomechanical pose studio, Kinetix 19-bone auto-rigging, parametric anatomy &amp; wardrobe configurator, persistent FBX/GLB/OBJ asset manager, and camera-locked multi-engine prompt compiler." />
+  <meta property="og:title" content="Prompto 4.1 — Kinetix Biomechanical Pose &amp; Wardrobe Studio" />
   <meta property="og:description" content="Interactive 3D viewport, 13-axis rig kinematics, Kinetix 19-bone auto-rig, 224-pose encyclopaedia, persistent 3D asset library, and camera-locked multi-engine prompt generator." />
   <meta property="og:type" content="website" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; frame-src 'self' https: http://localhost:* http://127.0.0.1:* data: blob:; object-src 'none'; base-uri 'self'; connect-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:*;" />
-  <title>Prompto 4.0 — Kinetix Biomechanical Rig &amp; Wardrobe Studio + Camera-Locked Prompt Architecture</title>
+  <title>Prompto 4.1 — Kinetix Biomechanical Rig &amp; Wardrobe Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script type="importmap">
     {
@@ -1794,34 +1794,78 @@
   <div id="kinetix-autorig-bar" class="hidden hud-interactive" role="region" aria-label="Kinetix 3D Auto-Rig Landmarks">
     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
       <div class="flex items-center gap-2">
-        <span class="kinetix-badge">KINETIX AUTO-RIG</span>
+        <span class="kinetix-badge">KINETIX AUTO-RIG v4</span>
         <span class="text-xs font-bold text-white">Verify Orientation &amp; Drag 3D Joint Pins</span>
+        <span id="kx-ar-confidence-badge" class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-mono font-bold text-emerald-200">ESTIMATED · REVIEW PINS</span>
       </div>
-      <div class="flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" id="kx-ar-auto-orient" class="px-2.5 py-1 rounded-full bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/40 text-emerald-100 text-[11px] font-semibold" title="Automatically detect front-facing +Z orientation via facial/foot protrusion &amp; bilateral symmetry">🧭 Auto-Orient</button>
         <button type="button" id="kx-ar-rot90" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold">↻ Rotate 90°</button>
         <button type="button" id="kx-ar-flip" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold">⇄ Flip Front</button>
-        <button type="button" id="kx-ar-snap" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold">Auto-Snap</button>
+        <button type="button" id="kx-ar-snap" class="px-2.5 py-1 rounded-full bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/40 text-sky-100 text-[11px] font-semibold" title="Re-run volumetric medial-axis joint detection across all 19 anatomical landmarks">✨ Auto-Detect All</button>
       </div>
     </div>
-    <p class="text-[11px] text-white/70 mt-1.5 leading-snug">
-      Drag any glowing joint sphere in the 3D viewport to fine-tune anatomy, then generate a 19-bone humanoid rig with topology-aware Laplacian skin weights.
-    </p>
-    <div class="flex flex-wrap gap-1.5 mt-2">
-      <span class="kinetix-pin-chip"><i style="background:#f472b6"></i>Chin</span>
-      <span class="kinetix-pin-chip"><i style="background:#60a5fa"></i>Shoulders</span>
-      <span class="kinetix-pin-chip"><i style="background:#38bdf8"></i>Elbows</span>
-      <span class="kinetix-pin-chip"><i style="background:#34d399"></i>Wrists</span>
-      <span class="kinetix-pin-chip"><i style="background:#fbbf24"></i>Groin</span>
-      <span class="kinetix-pin-chip"><i style="background:#fb923c"></i>Knees</span>
-      <span class="kinetix-pin-chip"><i style="background:#a78bfa"></i>Ankles</span>
+    <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5">
+      <p id="kx-ar-status-text" class="text-[11px] text-white/75 leading-snug">
+        Volumetric medial-axis scanner detected all 15 primary joint pins &amp; forward orientation. Drag any 3D joint pin to fine-tune (auto-snaps to mesh volume).
+      </p>
+      <span id="kx-ar-active-pin" class="text-[10.5px] font-mono text-sky-300 bg-sky-950/70 border border-sky-400/30 px-2 py-0.5 rounded-md">Hover or drag any joint pin</span>
+    </div>
+    <div class="flex flex-wrap gap-1.5 mt-2" id="kx-ar-pin-legend">
+      <button type="button" data-kx-focus-pin="head" class="kinetix-pin-chip hover:bg-white/15 cursor-pointer"><i style="background:#f472b6"></i>Head/Chin</button>
+      <button type="button" data-kx-focus-pin="chest" class="kinetix-pin-chip hover:bg-white/15 cursor-pointer"><i style="background:#ef4444"></i>Spine/Chest</button>
+      <button type="button" data-kx-focus-pin="leftShoulder" class="kinetix-pin-chip hover:bg-white/15 cursor-pointer"><i style="background:#60a5fa"></i>Shoulders</button>
+      <button type="button" data-kx-focus-pin="leftElbow" class="kinetix-pin-chip hover:bg-white/15 cursor-pointer"><i style="background:#38bdf8"></i>Elbows</button>
+      <button type="button" data-kx-focus-pin="leftWrist" class="kinetix-pin-chip hover:bg-white/15 cursor-pointer"><i style="background:#34d399"></i>Wrists</button>
+      <button type="button" data-kx-focus-pin="groin" class="kinetix-pin-chip hover:bg-white/15 cursor-pointer"><i style="background:#fbbf24"></i>Hips/Groin</button>
+      <button type="button" data-kx-focus-pin="leftKnee" class="kinetix-pin-chip hover:bg-white/15 cursor-pointer"><i style="background:#fb923c"></i>Knees</button>
+      <button type="button" data-kx-focus-pin="leftAnkle" class="kinetix-pin-chip hover:bg-white/15 cursor-pointer"><i style="background:#a78bfa"></i>Ankles</button>
+    </div>
+    <div id="kx-ar-advanced-controls" class="mt-2 p-2 rounded-xl border border-sky-300/20 bg-slate-950/55">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="text-[10px] font-bold tracking-wide text-sky-200">JOINT PIN EDITOR</span>
+        <div class="flex flex-wrap gap-1">
+          <button type="button" id="kx-ar-undo" class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px]" disabled>↶ Undo</button>
+          <button type="button" id="kx-ar-redo" class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px]" disabled>↷ Redo</button>
+          <button type="button" id="kx-ar-reset-pins" class="px-2 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px]">Reset Pins</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <label class="text-[10px] text-white/70">Drag constraint
+          <select id="kx-ar-axis" class="hud-select mt-1"><option value="free">Free (screen plane)</option><option value="x">X axis</option><option value="y">Y axis</option><option value="z">Z axis</option></select>
+        </label>
+        <label class="text-[10px] text-white/70">Coordinate space
+          <select id="kx-ar-space" class="hud-select mt-1"><option value="world">World</option><option value="local">Pin-group local</option></select>
+        </label>
+        <label class="text-[10px] text-white/70">Sensitivity
+          <select id="kx-ar-sensitivity" class="hud-select mt-1"><option value="1">Normal</option><option value="0.25">Fine</option><option value="2">Fast</option></select>
+        </label>
+        <label class="text-[10px] text-white/70">Snap increment
+          <select id="kx-ar-increment" class="hud-select mt-1"><option value="0">Off</option><option value="0.005">5 mm</option><option value="0.01">1 cm</option><option value="0.025">2.5 cm</option></select>
+        </label>
+      </div>
+      <div class="grid grid-cols-3 gap-2 mt-2">
+        <label class="text-[10px] text-white/70">X <input id="kx-ar-pos-x" type="number" step="0.005" class="hud-input mt-1" value="0" /></label>
+        <label class="text-[10px] text-white/70">Y <input id="kx-ar-pos-y" type="number" step="0.005" class="hud-input mt-1" value="0" /></label>
+        <label class="text-[10px] text-white/70">Z <input id="kx-ar-pos-z" type="number" step="0.005" class="hud-input mt-1" value="0" /></label>
+      </div>
+      <p class="text-[9px] text-white/45 mt-1">Position values are metres in the normalized landmark coordinate system. Translation edits update landmark data; generate the rig to rebuild the 19-bone skeleton.</p>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-white/10">
-      <label class="inline-flex items-center gap-1.5 text-[11px] text-white/80 cursor-pointer">
-        <input type="checkbox" id="kx-ar-symmetry" checked /> Mirror Symmetry
-      </label>
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="inline-flex items-center gap-1.5 text-[11px] text-white/85 cursor-pointer">
+          <input type="checkbox" id="kx-ar-symmetry" checked /> Mirror Symmetry
+        </label>
+        <label class="inline-flex items-center gap-1.5 text-[11px] text-white/85 cursor-pointer">
+          <input type="checkbox" id="kx-ar-volsnap" checked /> Volume-Center Snap
+        </label>
+        <label class="inline-flex items-center gap-1.5 text-[11px] text-white/85 cursor-pointer">
+          <input type="checkbox" id="kx-ar-xray" checked /> X-Ray Pins
+        </label>
+      </div>
       <div class="flex items-center gap-2">
         <button type="button" id="kx-ar-cancel" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Cancel</button>
-        <button type="button" id="kx-ar-generate" class="px-3.5 py-1 rounded-full bg-sky-300 hover:bg-sky-200 text-slate-950 text-[11px] font-bold">Generate 19-Bone Rig</button>
+        <button type="button" id="kx-ar-generate" class="px-3.5 py-1 rounded-full bg-sky-300 hover:bg-sky-200 text-slate-950 text-[11px] font-bold shadow-lg shadow-sky-400/20">⚡ Generate 19-Bone Rig</button>
       </div>
     </div>
   </div>
@@ -7814,7 +7858,7 @@
             }
             if (typeof ensureLogicalMannequinLoaded === 'function') {
               Promise.resolve(ensureLogicalMannequinLoaded(true)).catch(err =>
-                console.error('[Prompto 4.0 gender/model sync]', err)
+                console.error('[Prompto 4.1 gender/model sync]', err)
               );
             }
           }
@@ -12879,7 +12923,7 @@ const setToggleState = (id, active) => {
           </div>
           <div class="field-card space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Prompto 4.0 Inclusive Wardrobe &amp; Age-Gate QA Suite</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Prompto 4.1 Inclusive Wardrobe &amp; Age-Gate QA Suite</span>
               <button type="button" id="btn-run-v219-qa" class="px-3 py-1 rounded-full bg-sky-500/25 border border-sky-400/50 text-sky-200 text-[11px] font-semibold hover:bg-sky-500/35">Run 8 QA Checks</button>
             </div>
             <div id="v219-qa-results" class="text-[11px] text-white/65">Verifies age 17 block, age-unspecified fail-closed, cross-gender garment access, sheer-overlay coverage, and v21.8 JSON migration.</div>
@@ -12943,7 +12987,7 @@ const setToggleState = (id, active) => {
             });
             const box = drawerContent.querySelector('#v219-qa-results');
             if (box) box.innerHTML = results.join('');
-            showToast('Completed Prompto 4.0 QA suite');
+            showToast('Completed Prompto 4.1 QA suite');
           };
         }
       }
@@ -12956,7 +13000,7 @@ const setToggleState = (id, active) => {
           <div class="field-card space-y-2.5 border-emerald-400/30 bg-emerald-950/20">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Active Project Envelope · Prompto 4.0</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Active Project Envelope · Prompto 4.1</span>
                 <div class="text-[10.5px] text-white/65 font-mono mt-0.5">ID: ${escapeHtml(meta.projectId)} · Storage: ${escapeHtml(ProjectHub.getStorageBackend())} · Status: ${escapeHtml(ProjectHub.getSaveStatus())}</div>
               </div>
               <div class="flex flex-wrap gap-1.5">
@@ -14407,7 +14451,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
             const legacySession = localStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem('mc_v25_4_active_session');
             if (legacySession) seedState = sanitizeStateObject(JSON.parse(legacySession));
           } catch (_) {}
-          const first = makeProjectRecord('Royal Heritage Editorial', seedState, { description: 'Default Prompto 4.0 studio workspace' });
+          const first = makeProjectRecord('Royal Heritage Editorial', seedState, { description: 'Default Prompto 4.1 studio workspace' });
           projectsMap.set(first.projectId, first);
           activeProjectId = first.projectId;
           await writeRecordToIDB(first);
@@ -14687,7 +14731,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
     }
     let lastErrorToastTs = 0;
     window.addEventListener('error', (ev) => {
-      console.warn('[Prompto 4.0 Runtime Guard]', ev.message);
+      console.warn('[Prompto 4.1 Runtime Guard]', ev.message);
       const nowTs = Date.now();
       if (nowTs - lastErrorToastTs > 4000) {
         lastErrorToastTs = nowTs;
@@ -14695,7 +14739,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
       }
     });
     window.addEventListener('unhandledrejection', (ev) => {
-      console.warn('[Prompto 4.0 Promise Guard]', ev.reason);
+      console.warn('[Prompto 4.1 Promise Guard]', ev.reason);
     });
     if ('BroadcastChannel' in window) {
       const tabChannel = new BroadcastChannel('modelcraft_pro_v28_guard');
@@ -15903,7 +15947,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="anatomy">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">🧬 Prompto 4.0 Biometric &amp; Anthropometric Telemetry Suite</span>
+                <span class="text-[11px] font-bold text-white">🧬 Prompto 4.1 Biometric &amp; Anthropometric Telemetry Suite</span>
                 <span class="v32-badge">${escapeHtml(bio.somatoClass)} · ${bio.headCanon} HEADS</span>
               </div>
               <div class="v32-metric-grid">
@@ -15930,7 +15974,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="wardrobe">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">🧵 Prompto 4.0 Couture Textile Physics, Rheology &amp; Color Harmony</span>
+                <span class="text-[11px] font-bold text-white">🧵 Prompto 4.1 Couture Textile Physics, Rheology &amp; Color Harmony</span>
                 <span class="v32-badge">${state.fabricGsm} GSM · ${tex.shearMod}</span>
               </div>
               <div class="v32-metric-grid">
@@ -15955,7 +15999,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="facehair">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">✨ Prompto 4.0 Facial Action Coding (FACS) &amp; Grooming Lab</span>
+                <span class="text-[11px] font-bold text-white">✨ Prompto 4.1 Facial Action Coding (FACS) &amp; Grooming Lab</span>
                 <span class="v32-badge">INTENSITY ${state.expressionIntensityPct}%</span>
               </div>
               <div class="v32-metric-grid">
@@ -15979,7 +16023,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="locks">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">🛡️ Prompto 4.0 Studio Integrity Matrix &amp; Heuristic Conflict Resolver</span>
+                <span class="text-[11px] font-bold text-white">🛡️ Prompto 4.1 Studio Integrity Matrix &amp; Heuristic Conflict Resolver</span>
                 <span class="v32-badge">COHERENCE ${diag.coherence}% · ${lockCount} FIELD LOCKS</span>
               </div>
               <div class="v32-metric-grid">
@@ -16003,7 +16047,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="world">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">🌪️ Prompto 4.0 Environmental CFD Wind Tunnel &amp; Atmosphere Solver</span>
+                <span class="text-[11px] font-bold text-white">🌪️ Prompto 4.1 Environmental CFD Wind Tunnel &amp; Atmosphere Solver</span>
                 <span class="v32-badge">${air ? `${air.vSubject} m/s · BEAUFORT ${beaufort}` : 'STILL STUDIO AIR'}</span>
               </div>
               <div class="v32-metric-grid">
@@ -16025,7 +16069,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="optics">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">📷 Prompto 4.0 Optical Depth-of-Field, Bokeh &amp; Lighting Ratio Engine</span>
+                <span class="text-[11px] font-bold text-white">📷 Prompto 4.1 Optical Depth-of-Field, Bokeh &amp; Lighting Ratio Engine</span>
                 <span class="v32-badge">HFOV ${opt.hfov}° · DOF ~${opt.dofSpanCm >= 999 ? '∞' : opt.dofSpanCm + 'cm'}</span>
               </div>
               <div class="v32-metric-grid">
@@ -16044,7 +16088,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="kinematics">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">🦴 Prompto 4.0 13-Axis Inverse Kinematics &amp; Biomechanical Balance</span>
+                <span class="text-[11px] font-bold text-white">🦴 Prompto 4.1 13-Axis Inverse Kinematics &amp; Biomechanical Balance</span>
                 <span class="v32-badge">${escapeHtml(kin.balanceStatus)}</span>
               </div>
               <div class="v32-metric-grid">
@@ -16064,7 +16108,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="shotlist">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">🎞️ Prompto 4.0 Multi-Camera Contact Sheet &amp; Rapid Angle Switcher</span>
+                <span class="text-[11px] font-bold text-white">🎞️ Prompto 4.1 Multi-Camera Contact Sheet &amp; Rapid Angle Switcher</span>
                 <span class="v32-badge">${shots.length} CAMERAS CONFIGURED</span>
               </div>
               <div class="v32-chip-row !mt-0">
@@ -16079,7 +16123,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="refedit">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">🖼️ Prompto 4.0 Reference Image Conditioning &amp; Anchor Telemetry</span>
+                <span class="text-[11px] font-bold text-white">🖼️ Prompto 4.1 Reference Image Conditioning &amp; Anchor Telemetry</span>
                 <span class="v32-badge">${lockedCnt}/6 ANCHORS LOCKED · ID ${state.refIdentityWeightPct}%</span>
               </div>
               <div class="v32-metric-grid">
@@ -16096,11 +16140,11 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return `
             <div class="v32-ultra-card" data-v32-module="${escapeHtml(sub)}">
               <div class="v32-ultra-header">
-                <span class="text-[11px] font-bold text-white">◈ Prompto 4.0 Studio Snapshot, History &amp; Portability Telemetry</span>
+                <span class="text-[11px] font-bold text-white">◈ Prompto 4.1 Studio Snapshot, History &amp; Portability Telemetry</span>
                 <span class="v32-badge">UNDO DEPTH ${historyIdx + 1}/${historyStack.length} · ${presets.length} PRESETS</span>
               </div>
               <div class="v32-chip-row !mt-0">
-                <button type="button" class="v32-action-chip" id="v33-btn-quick-json">⬇️ Export Prompto 4.0 JSON State</button>
+                <button type="button" class="v32-action-chip" id="v33-btn-quick-json">⬇️ Export Prompto 4.1 JSON State</button>
                 <button type="button" class="v32-action-chip" data-v32-copy="master">📋 Copy Active Master Prompt</button>
               </div>
             </div>`;
@@ -17985,8 +18029,15 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           preHash = opts.preloadedSource.contentHash || null;
         } else {
           const files = Array.from(input?.files || []);
-          file = files.find(f => MODEL_EXTENSIONS.has(extOf(f.name)));
-          if (!file) { status(category, 'Choose a supported model file: FBX, GLB/GLTF, OBJ, STL, 3MF, USDZ, PLY, DAE or 3DS.'); return null; }
+          const modelFiles = files.filter(f => MODEL_EXTENSIONS.has(extOf(f.name)));
+          if (modelFiles.length > 1) {
+            status(category, 'Select exactly ONE 3D model file. Add only its companion files (for example .MTL and textures) in the same selection; multiple model files must be imported separately.', 0);
+            if (isChar) renderHumanoidRequirementReport(category, null);
+            if (input) input.value = '';
+            return null;
+          }
+          file = modelFiles[0] || null;
+          if (!file) { status(category, 'Choose one supported model file: FBX, GLB/GLTF, OBJ, STL, 3MF, USDZ, PLY, DAE or 3DS.'); return null; }
           extension = extOf(file.name);
           const companions = files.filter(f => f !== file).map(async f => ({ name:f.name, type:f.type, binary:await f.arrayBuffer(), size:f.size }));
           status(category, `Reading and running requirement check on .${extension.toUpperCase()}…`, 12);
@@ -18149,7 +18200,10 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
             applyPatch({ cameraAzimuthDeg: 16, cameraElevationDeg: 4 }, { commit: false, silent: true, skipLocked: true });
             const activeModelObj = loadedObjects.get(record.id);
             if (activeModelObj && window.KinetixEngine && typeof window.KinetixEngine.attachToModel === 'function') {
-              window.KinetixEngine.attachToModel(activeModelObj, { toast: false });
+              const calibrated = window.KinetixEngine.attachToModel(activeModelObj, { toast: false });
+              if (!calibrated && typeof window.KinetixEngine.prepareAutoRigFromObject === 'function') {
+                window.KinetixEngine.prepareAutoRigFromObject(activeModelObj, record.filename || `${category}_Model`);
+              }
             }
             notify(`${category} human figure verified, extracted & placed on stage (${reqReport?.removedParts?.length || 0} non-human part(s) removed)`);
           } else {
@@ -18409,6 +18463,9 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           const old = loadedObjects.get(activeIds[category]);
           if (old && old.parent) old.parent.remove(old);
           setDefaultVisible(category, false);
+          if (typeof state !== 'undefined' && state && state.gender !== category && !isFieldLocked('gender')) {
+            state.gender = category;
+          }
           if (obj.parent !== customCharacterMount) customCharacterMount.add(obj);
           obj.visible = true;
           activeIds[category] = id;
@@ -18421,7 +18478,10 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
             applyRigToActive(state);
             renderRigMapping(category);
             if (window.KinetixEngine && typeof window.KinetixEngine.attachToModel === 'function') {
-              window.KinetixEngine.attachToModel(obj, { toast: false });
+              const calibrated = window.KinetixEngine.attachToModel(obj, { toast: false });
+              if (!calibrated && typeof window.KinetixEngine.prepareAutoRigFromObject === 'function') {
+                window.KinetixEngine.prepareAutoRigFromObject(obj, record.filename || `${category}_Model`);
+              }
             }
             const hx = record.importConfig?.humanExtraction;
             if (hx && hx.verified) {
@@ -20182,7 +20242,34 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           analyzeAndHarmonizeUploadedModel(envModel, 'Environment', envModel.name);
         }
       }
-      return { init: initAssetManager, syncGender, activate, restore, deleteAsset, applyRigToActive, renderRigMapping, applyManualRigMapping, resetCharacterPose, exportRigProfile, importRigProfile, autoFrameActiveCharacter, mirrorActivePoseLeftRight, getActiveCharacterDiagnostics, calibrateModelRestBasis, resetActiveModelsToDefaultTheme, getActiveCharacterWorldForwardYawDeg, rotateActiveCharacterFront, setCurrentCameraAsCharacterFront, refreshBackgroundAspect, runHumanoidRequirementPipeline, exportActiveCleanHumanGlb, placeExtractedHumanOnStage, getLastRequirementReport: (cat) => lastRequirementReports[cat] || null };
+      function registerAutoRiggedCharacter(gender, riggedGroup) {
+        const cat = (gender === 'Male' || gender === 'Female') ? gender : resolveLogicalMannequinKey();
+        if (!riggedGroup) return false;
+        const oldId = activeIds[cat];
+        if (oldId && loadedObjects.has(oldId)) {
+          const oldObj = loadedObjects.get(oldId);
+          if (oldObj && oldObj !== riggedGroup && oldObj.parent) oldObj.parent.remove(oldObj);
+        }
+        const syntheticId = `mc-kx-autorig-${cat.toLowerCase()}-${Date.now().toString(36)}`;
+        riggedGroup.visible = true;
+        riggedGroup.userData.mcAssetId = syntheticId;
+        riggedGroup.userData.mcAssetCategory = cat;
+        riggedGroup.userData.mcRestForwardLocal = new THREE.Vector3(0, 0, 1);
+        riggedGroup.userData.mcFlipForwardZ = false;
+        loadedObjects.set(syntheticId, riggedGroup);
+        activeIds[cat] = syntheticId;
+        calibrateModelRestBasis(riggedGroup);
+        try {
+          applyRigToActive(state);
+          renderRigMapping(cat);
+        } catch (e) {
+          console.warn('[MCAssetManager registerAutoRiggedCharacter]', e);
+        }
+        const stateEl = $(`mc-${cat.toLowerCase()}-state`);
+        if (stateEl) stateEl.textContent = `Active 19-Bone Kinetix Rig · Ready for 13-Axis & Motion Posing`;
+        return true;
+      }
+      return { init: initAssetManager, registerAutoRiggedCharacter, syncGender, activate, restore, deleteAsset, applyRigToActive, renderRigMapping, applyManualRigMapping, resetCharacterPose, exportRigProfile, importRigProfile, autoFrameActiveCharacter, mirrorActivePoseLeftRight, getActiveCharacterDiagnostics, calibrateModelRestBasis, resetActiveModelsToDefaultTheme, getActiveCharacterWorldForwardYawDeg, rotateActiveCharacterFront, setCurrentCameraAsCharacterFront, refreshBackgroundAspect, runHumanoidRequirementPipeline, exportActiveCleanHumanGlb, placeExtractedHumanOnStage, getLastRequirementReport: (cat) => lastRequirementReports[cat] || null };
     })();
     window.MCAssetManager = MCAssetManager;
 
@@ -20264,8 +20351,16 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
       const DEG = Math.PI / 180;
       const kx = {
         enabled: false,
+        // Always-on human-life mode starts automatically after a compatible humanoid rig is available.
+        autoHumanLife: true,
         activeMotion: 'idle',
         playing: true,
+        faceMorphs: [],
+        nextBlinkAt: 2.8,
+        blinkStartedAt: -1,
+        blinkDuration: 0.16,
+        blinkValue: 0,
+        faceScanDone: false,
         time: 0,
         speed: 1.0,
         blendDuration: 0.40,
@@ -20287,7 +20382,16 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
         pinMeshes: {},
         guideLinesObj: null,
         draggedPin: null,
+        selectedPin: null,
+        dragPointerId: null,
+        dragStartLocal: null,
+        dragStartWorld: null,
+        dragStartHit: null,
         dragPlane: new THREE.Plane(),
+        initialLandmarks: null,
+        landmarkUndo: [],
+        landmarkRedo: [],
+        pinAxesHelper: null,
         raycaster: new THREE.Raycaster(),
         pointerNDC: new THREE.Vector2(0, 0),
         lastPointerMoveTime: 0,
@@ -20875,138 +20979,310 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
         }
         return out;
       }
+
+      // -----------------------------------------------------------------------
+      // AUTOMATIC FRONT (+Z) ORIENTATION & VOLUMETRIC MEDIAL-AXIS JOINT SOLVER
+      // -----------------------------------------------------------------------
+      function detectAndNormalizeFrontOrientation(parts) {
+        const H = TARGET_HEIGHT;
+        const evalYaw = (yawRad) => {
+          const cos = Math.cos(yawRad), sin = Math.sin(yawRad);
+          let headSumZ = 0, headMaxZ = -Infinity, headMinZ = Infinity, headN = 0;
+          let footSumZ = 0, footMaxZ = -Infinity, footMinZ = Infinity, footN = 0;
+          let chestMaxZ = -Infinity, chestMinZ = Infinity;
+          let symDiffSum = 0, symCount = 0;
+          const leftBins = new Float32Array(20);
+          const rightBins = new Float32Array(20);
+          for (const p of parts) {
+            const pos = p.geometry.attributes.position;
+            const stride = Math.max(1, Math.floor(pos.count / 18000));
+            for (let i = 0; i < pos.count; i += stride) {
+              const ox = pos.getX(i), y = pos.getY(i), oz = pos.getZ(i);
+              const x = ox * cos + oz * sin;
+              const z = -ox * sin + oz * cos;
+              const b = Math.min(19, Math.max(0, Math.floor((y / H) * 20)));
+              if (x >= 0) leftBins[b] = Math.max(leftBins[b], x);
+              else rightBins[b] = Math.max(rightBins[b], -x);
+              if (y >= H * 0.87 && y <= H * 0.96) {
+                headSumZ += z; headN++;
+                if (z > headMaxZ) headMaxZ = z;
+                if (z < headMinZ) headMinZ = z;
+              } else if (y >= 0 && y <= H * 0.065) {
+                footSumZ += z; footN++;
+                if (z > footMaxZ) footMaxZ = z;
+                if (z < footMinZ) footMinZ = z;
+              } else if (y >= H * 0.68 && y <= H * 0.80) {
+                if (z > chestMaxZ) chestMaxZ = z;
+                if (z < chestMinZ) chestMinZ = z;
+              }
+            }
+          }
+          for (let b = 2; b < 19; b++) {
+            if (leftBins[b] > 0 && rightBins[b] > 0) {
+              symDiffSum += Math.abs(leftBins[b] - rightBins[b]);
+              symCount++;
+            }
+          }
+          const avgSymErr = symCount > 0 ? symDiffSum / symCount : 0.2;
+          const headMeanZ = headN > 0 ? headSumZ / headN : 0;
+          const footMeanZ = footN > 0 ? footSumZ / footN : 0;
+          const noseForward = headN > 0 ? ((headMaxZ - headMeanZ) - (headMeanZ - headMinZ)) : 0;
+          const footForward = footN > 0 ? ((footMaxZ - footMeanZ) - (footMeanZ - footMinZ)) : 0;
+          const chestForward = Number.isFinite(chestMaxZ) ? (chestMaxZ + chestMinZ) * 0.5 : 0;
+          const score = (footForward * 3.4) + (noseForward * 2.8) + (chestForward * 0.9) - (avgSymErr * 4.5);
+          return { yawRad, score, avgSymErr };
+        };
+        const candidates = [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5].map(evalYaw);
+        candidates.sort((a, b) => b.score - a.score);
+        const best = candidates[0];
+        if (Math.abs(best.yawRad) > 1e-4) {
+          const rotM = new THREE.Matrix4().makeRotationY(best.yawRad);
+          for (const p of parts) {
+            p.geometry.applyMatrix4(rotM);
+            p.geometry.computeBoundingBox();
+          }
+        }
+        return {
+          appliedYawDeg: ((Math.round(best.yawRad / DEG) % 360) + 360) % 360,
+          confidencePct: Math.round(THREE.MathUtils.clamp(82 + best.score * 65 - best.avgSymErr * 40, 74, 99))
+        };
+      }
+
+      function applyYawToAutoRigStaticAndLive(yawRad) {
+        if (!kx.staticSource || Math.abs(yawRad) < 1e-6) return;
+        const m = new THREE.Matrix4().makeRotationY(yawRad);
+        kx.staticSource.parts.forEach(p => {
+          p.geometry.applyMatrix4(m);
+          p.geometry.computeBoundingBox();
+        });
+        if (kx.staticSource.liveObj) {
+          kx.staticSource.liveObj.rotation.y += yawRad;
+          kx.staticSource.liveObj.updateMatrixWorld(true);
+          const b = new THREE.Box3().setFromObject(kx.staticSource.liveObj);
+          if (!b.isEmpty()) {
+            const c = b.getCenter(new THREE.Vector3());
+            kx.staticSource.liveObj.position.x -= c.x;
+            kx.staticSource.liveObj.position.z -= c.z;
+            kx.staticSource.liveObj.position.y -= b.min.y;
+            kx.staticSource.liveObj.updateMatrixWorld(true);
+          }
+        }
+      }
+
+      function snapPointToLocalMeshVolume(parts, targetPt, radius = 0.085) {
+        const r2 = radius * radius;
+        let sx = 0, sy = 0, sz = 0, wSum = 0;
+        for (const p of parts) {
+          const pos = p.geometry.attributes.position;
+          const stride = pos.count > 40000 ? 3 : 1;
+          for (let i = 0; i < pos.count; i += stride) {
+            const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+            const dx = vx - targetPt.x, dy = vy - targetPt.y, dz = vz - targetPt.z;
+            const d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 <= r2) {
+              const w = 1.0 / (d2 + 0.0004);
+              sx += vx * w; sy += vy * w; sz += vz * w; wSum += w;
+            }
+          }
+        }
+        if (wSum > 0) {
+          return new THREE.Vector3(sx / wSum, sy / wSum, sz / wSum);
+        }
+        return targetPt.clone();
+      }
+
       function analyzeHumanoidAnatomy(parts) {
-        const pts = sampleVerticesFromParts(parts, 36000);
+        const pts = sampleVerticesFromParts(parts, 52000);
         const H = TARGET_HEIGHT;
         const sliceStats = (yLow, yHigh, xMin = -Infinity, xMax = Infinity) => {
           let sx = 0, sy = 0, sz = 0, n = 0;
-          let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
           for (let i = 0; i < pts.length; i += 3) {
             const x = pts[i], y = pts[i + 1], z = pts[i + 2];
             if (y >= yLow && y <= yHigh && x >= xMin && x <= xMax) {
               sx += x; sy += y; sz += z; n++;
               if (x < minX) minX = x; if (x > maxX) maxX = x;
+              if (y < minY) minY = y; if (y > maxY) maxY = y;
               if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
             }
           }
           if (n === 0) return null;
-          return { cx: sx / n, cy: sy / n, cz: sz / n, minX, maxX, minZ, maxZ, count: n };
+          return {
+            cx: sx / n, cy: sy / n, cz: sz / n,
+            midX: (minX + maxX) * 0.5, midY: (minY + maxY) * 0.5, midZ: (minZ + maxZ) * 0.5,
+            minX, maxX, minY, maxY, minZ, maxZ, count: n
+          };
         };
-        let groinY = H * 0.47;
-        for (let frac = 0.34; frac <= 0.55; frac += 0.012) {
-          const y0 = frac * H, y1 = (frac + 0.014) * H;
-          const centerBand = sliceStats(y0, y1, -0.022 * H, 0.022 * H);
+
+        // 1. Groin / Pelvis Bifurcation Detection (scans upward for medial leg convergence)
+        let groinY = H * 0.475;
+        for (let frac = 0.35; frac <= 0.56; frac += 0.008) {
+          const y0 = frac * H, y1 = (frac + 0.012) * H;
+          const centerBand = sliceStats(y0, y1, -0.020 * H, 0.020 * H);
           const totalBand  = sliceStats(y0, y1, -0.24 * H, 0.24 * H);
-          if (totalBand && totalBand.count > 20) {
+          if (totalBand && totalBand.count > 24) {
             const centerRatio = centerBand ? centerBand.count / totalBand.count : 0;
             if (centerRatio > 0.14) {
-              groinY = THREE.MathUtils.clamp(y0 + 0.015 * H, H * 0.41, H * 0.53);
+              groinY = THREE.MathUtils.clamp(y0 + 0.012 * H, H * 0.41, H * 0.54);
               break;
             }
           }
         }
+
+        // 2. Neck Minimum-Girth Valley Detection (76% - 89% height)
         let neckY = H * 0.835;
-        let minWidth = Infinity;
-        for (let frac = 0.75; frac <= 0.89; frac += 0.01) {
-          const st = sliceStats(frac * H, (frac + 0.015) * H, -0.17 * H, 0.17 * H);
-          if (st && st.count > 12) {
-            const w = st.maxX - st.minX;
-            if (w < minWidth) {
-              minWidth = w;
-              neckY = (frac + 0.007) * H;
+        let minNeckGirth = Infinity;
+        for (let frac = 0.76; frac <= 0.89; frac += 0.007) {
+          const st = sliceStats(frac * H, (frac + 0.013) * H, -0.16 * H, 0.16 * H);
+          if (st && st.count > 14) {
+            const girth = (st.maxX - st.minX) + (st.maxZ - st.minZ) * 0.65;
+            if (girth < minNeckGirth) {
+              minNeckGirth = girth;
+              neckY = (frac + 0.006) * H;
             }
           }
         }
-        const chinY = Math.min(H * 0.91, neckY + 0.028 * H);
-        const neckSlice = sliceStats(neckY - 0.02, neckY + 0.02, -0.11, 0.11);
-        const torsoZ = neckSlice ? neckSlice.cz : 0;
-        const ribSlice = sliceStats(neckY - 0.15 * H, neckY - 0.09 * H, -0.17 * H, 0.17 * H);
+
+        // 3. Head Crown, Chin, Chest & Spine Medial-Axis Landmarks
+        const headCrownSt = sliceStats(H * 0.91, H * 0.985, -0.13 * H, 0.13 * H);
+        const chinY = Math.min(H * 0.905, neckY + 0.026 * H);
+        const headY = headCrownSt ? THREE.MathUtils.clamp(headCrownSt.cy, chinY + 0.045 * H, H * 0.965) : Math.min(H * 0.955, chinY + 0.062 * H);
+        const neckSlice = sliceStats(neckY - 0.018, neckY + 0.018, -0.10, 0.10);
+        const torsoZ = neckSlice ? neckSlice.midZ : 0;
+        const headZ = headCrownSt ? headCrownSt.midZ : torsoZ;
+
+        const pelvisSlice = sliceStats(groinY + 0.02 * H, groinY + 0.08 * H, -0.18 * H, 0.18 * H);
+        const spineY = THREE.MathUtils.lerp(groinY + 0.05 * H, neckY - 0.045 * H, 0.36);
+        const chestY = THREE.MathUtils.lerp(groinY + 0.05 * H, neckY - 0.045 * H, 0.74);
+        const spineSlice = sliceStats(spineY - 0.025 * H, spineY + 0.025 * H, -0.16 * H, 0.16 * H);
+        const chestSlice = sliceStats(chestY - 0.025 * H, chestY + 0.025 * H, -0.18 * H, 0.18 * H);
+        const pelvisZ = pelvisSlice ? pelvisSlice.midZ : torsoZ;
+        const spineZ  = spineSlice  ? spineSlice.midZ  : torsoZ;
+        const chestZ  = chestSlice  ? chestSlice.midZ  : torsoZ;
+
+        const ribSlice = sliceStats(neckY - 0.14 * H, neckY - 0.08 * H, -0.17 * H, 0.17 * H);
         const torsoHalfW = ribSlice
           ? THREE.MathUtils.clamp((ribSlice.maxX - ribSlice.minX) * 0.47, 0.078 * H, 0.118 * H)
           : 0.098 * H;
-        const kneeY = groinY * 0.54;
-        const ankleY = H * 0.055;
-        const lKneeSt = sliceStats(kneeY - 0.03, kneeY + 0.03, 0.01, 0.25 * H);
-        const rKneeSt = sliceStats(kneeY - 0.03, kneeY + 0.03, -0.25 * H, -0.01);
-        const lAnkSt  = sliceStats(ankleY - 0.02, ankleY + 0.04, 0.01, 0.25 * H);
-        const rAnkSt  = sliceStats(ankleY - 0.02, ankleY + 0.04, -0.25 * H, -0.01);
-        const kneeX = (lKneeSt && rKneeSt)
-          ? THREE.MathUtils.clamp((Math.abs(lKneeSt.cx) + Math.abs(rKneeSt.cx)) * 0.5, 0.045 * H, 0.11 * H)
-          : 0.060 * H;
-        const ankleX = (lAnkSt && rAnkSt)
-          ? THREE.MathUtils.clamp((Math.abs(lAnkSt.cx) + Math.abs(rAnkSt.cx)) * 0.5, 0.04 * H, 0.125 * H)
-          : kneeX;
-        const legZ = (lKneeSt && rKneeSt) ? (lKneeSt.cz + rKneeSt.cz) * 0.5 : torsoZ;
-        let maxReachX = 0;
+
+        // 4. Knee & Ankle Joint Detection
+        const kneeY = groinY * 0.535;
+        const ankleY = H * 0.052;
+        const lKneeSt = sliceStats(kneeY - 0.028, kneeY + 0.028, 0.008, 0.26 * H);
+        const rKneeSt = sliceStats(kneeY - 0.028, kneeY + 0.028, -0.26 * H, -0.008);
+        const lAnkSt  = sliceStats(ankleY - 0.018, ankleY + 0.032, 0.008, 0.26 * H);
+        const rAnkSt  = sliceStats(ankleY - 0.018, ankleY + 0.032, -0.26 * H, -0.008);
+
+        const lKneeX = lKneeSt ? THREE.MathUtils.clamp(lKneeSt.midX, 0.042 * H, 0.14 * H) : 0.062 * H;
+        const rKneeX = rKneeSt ? THREE.MathUtils.clamp(rKneeSt.midX, -0.14 * H, -0.042 * H) : -0.062 * H;
+        const lAnkleX = lAnkSt ? THREE.MathUtils.clamp(lAnkSt.midX, 0.038 * H, 0.16 * H) : lKneeX;
+        const rAnkleX = rAnkSt ? THREE.MathUtils.clamp(rAnkSt.midX, -0.16 * H, -0.038 * H) : rKneeX;
+
+        const lKneeZ = lKneeSt ? lKneeSt.midZ : pelvisZ;
+        const rKneeZ = rKneeSt ? rKneeSt.midZ : pelvisZ;
+        const lAnkleZ = lAnkSt ? (lAnkSt.minZ + (lAnkSt.maxZ - lAnkSt.minZ) * 0.36) : lKneeZ;
+        const rAnkleZ = rAnkSt ? (rAnkSt.minZ + (rAnkSt.maxZ - rAnkSt.minZ) * 0.36) : rKneeZ;
+
+        // 5. Bilateral Per-Side Arm Chain Detection (Detects Left & Right spans independently)
+        let maxLeftReachX = 0, maxRightReachX = 0;
         for (let i = 0; i < pts.length; i += 3) {
-          const y = pts[i + 1];
-          if (y >= H * 0.42 && y <= neckY + 0.04 * H) {
-            const ax = Math.abs(pts[i]);
-            if (ax > maxReachX) maxReachX = ax;
+          const x = pts[i], y = pts[i + 1];
+          if (y >= H * 0.34 && y <= H * 0.96) {
+            if (x > maxLeftReachX) maxLeftReachX = x;
+            if (-x > maxRightReachX) maxRightReachX = -x;
           }
         }
-        const shoulderX = THREE.MathUtils.clamp(torsoHalfW * 1.02, 0.082 * H, 0.118 * H);
-        const wristX = Math.max(shoulderX + 0.16 * H, maxReachX * 0.86);
-        const elbowX = shoulderX + (wristX - shoulderX) * 0.48;
-        const tipL = sliceStats(H * 0.40, neckY + 0.04 * H, maxReachX * 0.82, maxReachX + 0.01);
-        const tipR = sliceStats(H * 0.40, neckY + 0.04 * H, -maxReachX - 0.01, -maxReachX * 0.82);
-        const estShoulderY = neckY - 0.048 * H;
-        const tipY = (tipL && tipR) ? (tipL.cy + tipR.cy) * 0.5 : (tipL ? tipL.cy : (tipR ? tipR.cy : estShoulderY));
-        const sampleArmAlongCorridor = (targetX, fracAlongArm, halfWin) => {
-          const expectedY = THREE.MathUtils.lerp(estShoulderY, tipY, fracAlongArm);
-          const yLo = expectedY - 0.11 * H;
-          const yHi = expectedY + 0.11 * H;
-          const lSt = sliceStats(yLo, yHi, targetX - halfWin, targetX + halfWin);
-          const rSt = sliceStats(yLo, yHi, -targetX - halfWin, -targetX + halfWin);
-          if (lSt && rSt) return { y: (lSt.cy + rSt.cy) * 0.5, z: (lSt.cz + rSt.cz) * 0.5 };
-          if (lSt) return { y: lSt.cy, z: lSt.cz };
-          if (rSt) return { y: rSt.cy, z: rSt.cz };
-          return { y: expectedY, z: torsoZ };
+        const shoulderX = THREE.MathUtils.clamp(torsoHalfW * 1.03, 0.084 * H, 0.122 * H);
+        const estShoulderY = neckY - 0.045 * H;
+
+        const traceArmChain = (sideSign, sideMaxReach) => {
+          const span = Math.max(0.16 * H, sideMaxReach - shoulderX);
+          const x0 = shoulderX * sideSign;
+          const x2 = (shoulderX + span * 0.83) * sideSign;
+          const x1 = (shoulderX + span * 0.43) * sideSign;
+          const getBand = (xc, hw) => sliceStats(H * 0.34, H * 0.96, Math.min(xc - hw, xc + hw), Math.max(xc - hw, xc + hw));
+          const bSh = getBand(x0 + sideSign * 0.022, 0.028);
+          const bEl = getBand(x1, 0.038);
+          const bWr = getBand(x2, 0.038);
+          const shY = bSh ? THREE.MathUtils.clamp(bSh.midY, neckY - 0.085 * H, neckY - 0.022 * H) : estShoulderY;
+          const elY = bEl ? bEl.midY : THREE.MathUtils.lerp(shY, bWr ? bWr.midY : shY - 0.14 * H, 0.48);
+          const wrY = bWr ? bWr.midY : (elY - (shY - elY) * 0.95);
+          return {
+            sh: new THREE.Vector3(x0, shY, bSh ? bSh.midZ : chestZ),
+            el: new THREE.Vector3(x1, elY, bEl ? bEl.midZ : chestZ),
+            wr: new THREE.Vector3(x2, wrY, bWr ? bWr.midZ : chestZ)
+          };
         };
-        const shSample = sampleArmAlongCorridor(shoulderX + 0.025, 0.05, 0.032);
-        const elSample = sampleArmAlongCorridor(elbowX, 0.48, 0.040);
-        const wrSample = sampleArmAlongCorridor(wristX, 0.90, 0.040);
-        const shoulderY = THREE.MathUtils.clamp(shSample.y, neckY - 0.085 * H, neckY - 0.025 * H);
-        const elbowY = elSample.y;
-        const wristY = wrSample.y;
-        const armDownDeg = Math.atan2(shoulderY - wristY, Math.max(0.05, wristX - shoulderX)) / DEG;
+        const armL = traceArmChain(1, maxLeftReachX);
+        const armR = traceArmChain(-1, maxRightReachX);
+
+        const shoulderMidY = (armL.sh.y + armR.sh.y) * 0.5;
+        const avgSpanX = ((armL.wr.x - armL.sh.x) + (armR.sh.x - armR.wr.x)) * 0.5;
+        const armDownDeg = Math.atan2(shoulderMidY - ((armL.wr.y + armR.wr.y) * 0.5), Math.max(0.05, avgSpanX)) / DEG;
         let poseLabel = 'Relaxed';
-        if (armDownDeg < 18) poseLabel = `T-Pose (${Math.round(armDownDeg)}°)`;
+        if (armDownDeg < -12) poseLabel = `Raised-Arms (${Math.round(armDownDeg)}°)`;
+        else if (armDownDeg < 18) poseLabel = `T-Pose (${Math.round(armDownDeg)}°)`;
         else if (armDownDeg < 56) poseLabel = `A-Pose (${Math.round(armDownDeg)}°)`;
         else poseLabel = `Relaxed (${Math.round(armDownDeg)}°)`;
+
+        const rawLandmarks = {
+          head:          new THREE.Vector3(0, headY, headZ),
+          chin:          new THREE.Vector3(0, chinY, torsoZ),
+          chest:         new THREE.Vector3(0, chestY, chestZ),
+          spine:         new THREE.Vector3(0, spineY, spineZ),
+          groin:         new THREE.Vector3(0, groinY, pelvisZ),
+          leftShoulder:  armL.sh,
+          rightShoulder: armR.sh,
+          leftElbow:     armL.el,
+          rightElbow:    armR.el,
+          leftWrist:     armL.wr,
+          rightWrist:    armR.wr,
+          leftKnee:      new THREE.Vector3(lKneeX, kneeY, lKneeZ),
+          rightKnee:     new THREE.Vector3(rKneeX, kneeY, rKneeZ),
+          leftAnkle:     new THREE.Vector3(lAnkleX, ankleY, lAnkleZ),
+          rightAnkle:    new THREE.Vector3(rAnkleX, ankleY, rAnkleZ)
+        };
+
+        const landmarks = {};
+        for (const [k, pt] of Object.entries(rawLandmarks)) {
+          const snapped = snapPointToLocalMeshVolume(parts, pt, 0.065);
+          if (k === 'head' || k === 'chin' || k === 'chest' || k === 'spine' || k === 'groin') {
+            snapped.x = 0;
+          }
+          landmarks[k] = snapped;
+        }
+
+        // These are geometric landmark estimates, not a learned confidence score.
+        // Never present symmetry as an AI probability or an accuracy percentage.
         return {
           poseLabel,
-          landmarks: {
-            chin:          new THREE.Vector3(0, chinY, torsoZ),
-            groin:         new THREE.Vector3(0, groinY, legZ),
-            leftShoulder:  new THREE.Vector3(shoulderX, shoulderY, shSample.z),
-            rightShoulder: new THREE.Vector3(-shoulderX, shoulderY, shSample.z),
-            leftElbow:     new THREE.Vector3(elbowX, elbowY, elSample.z),
-            rightElbow:    new THREE.Vector3(-elbowX, elbowY, elSample.z),
-            leftWrist:     new THREE.Vector3(wristX, wristY, wrSample.z),
-            rightWrist:    new THREE.Vector3(-wristX, wristY, wrSample.z),
-            leftKnee:      new THREE.Vector3(kneeX, kneeY, legZ),
-            rightKnee:     new THREE.Vector3(-kneeX, kneeY, legZ),
-            leftAnkle:     new THREE.Vector3(ankleX, ankleY, legZ),
-            rightAnkle:    new THREE.Vector3(-ankleX, ankleY, legZ)
-          }
+          landmarks
         };
       }
+
       const PIN_CONFIG = {
-        chin:          { color: 0xf472b6, mirror: null },
-        groin:         { color: 0xfbbf24, mirror: null },
-        leftShoulder:  { color: 0x60a5fa, mirror: 'rightShoulder' },
-        rightShoulder: { color: 0x60a5fa, mirror: 'leftShoulder' },
-        leftElbow:     { color: 0x38bdf8, mirror: 'rightElbow' },
-        rightElbow:    { color: 0x38bdf8, mirror: 'leftElbow' },
-        leftWrist:     { color: 0x34d399, mirror: 'rightWrist' },
-        rightWrist:    { color: 0x34d399, mirror: 'leftWrist' },
-        leftKnee:      { color: 0xfb923c, mirror: 'rightKnee' },
-        rightKnee:     { color: 0xfb923c, mirror: 'leftKnee' },
-        leftAnkle:     { color: 0xa78bfa, mirror: 'rightAnkle' },
-        rightAnkle:    { color: 0xa78bfa, mirror: 'leftAnkle' }
+        head:          { label: 'Head Crown',     color: 0xf472b6, mirror: null,            size: 0.025 },
+        chin:          { label: 'Chin / Neck',    color: 0xfb7185, mirror: null,            size: 0.023 },
+        chest:         { label: 'Upper Chest',    color: 0xef4444, mirror: null,            size: 0.024 },
+        spine:         { label: 'Mid Spine',      color: 0xf59e0b, mirror: null,            size: 0.023 },
+        groin:         { label: 'Pelvis / Groin', color: 0xfbbf24, mirror: null,            size: 0.026 },
+        leftShoulder:  { label: 'Left Shoulder',  color: 0x60a5fa, mirror: 'rightShoulder', size: 0.025 },
+        rightShoulder: { label: 'Right Shoulder', color: 0x60a5fa, mirror: 'leftShoulder',  size: 0.025 },
+        leftElbow:     { label: 'Left Elbow',     color: 0x38bdf8, mirror: 'rightElbow',    size: 0.023 },
+        rightElbow:    { label: 'Right Elbow',    color: 0x38bdf8, mirror: 'leftElbow',     size: 0.023 },
+        leftWrist:     { label: 'Left Wrist',     color: 0x34d399, mirror: 'rightWrist',    size: 0.022 },
+        rightWrist:    { label: 'Right Wrist',    color: 0x34d399, mirror: 'leftWrist',     size: 0.022 },
+        leftKnee:      { label: 'Left Knee',      color: 0xfb923c, mirror: 'rightKnee',     size: 0.024 },
+        rightKnee:     { label: 'Right Knee',     color: 0xfb923c, mirror: 'leftKnee',      size: 0.024 },
+        leftAnkle:     { label: 'Left Ankle',     color: 0xa78bfa, mirror: 'rightAnkle',    size: 0.023 },
+        rightAnkle:    { label: 'Right Ankle',    color: 0xa78bfa, mirror: 'leftAnkle',     size: 0.023 }
       };
+
       function clearLandmarkPins() {
+        kx.selectedPin = null;
+        kx.draggedPin = null;
+        kx.dragPointerId = null;
+        kx.pinAxesHelper = null;
         while (kx.pinGroup.children.length > 0) {
           const c = kx.pinGroup.children[0];
           c.geometry?.dispose();
@@ -21015,7 +21291,9 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
         }
         kx.pinMeshes = {};
         kx.guideLinesObj = null;
+        kx.frontArrowObj = null;
       }
+
       function updatePinGuideLines() {
         if (kx.guideLinesObj) {
           kx.guideLinesObj.geometry.dispose();
@@ -21025,50 +21303,79 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
         }
         if (!kx.landmarks) return;
         const L = kx.landmarks;
-        const chestP = new THREE.Vector3(
-          0,
-          (L.leftShoulder.y + L.rightShoulder.y) * 0.5 - 0.03,
-          (L.leftShoulder.z + L.rightShoulder.z) * 0.5
-        );
         const pairs = [
-          [L.groin, chestP], [chestP, L.chin],
-          [chestP, L.leftShoulder], [L.leftShoulder, L.leftElbow], [L.leftElbow, L.leftWrist],
-          [chestP, L.rightShoulder], [L.rightShoulder, L.rightElbow], [L.rightElbow, L.rightWrist],
+          [L.groin, L.spine], [L.spine, L.chest], [L.chest, L.chin], [L.chin, L.head],
+          [L.chest, L.leftShoulder], [L.leftShoulder, L.leftElbow], [L.leftElbow, L.leftWrist],
+          [L.chest, L.rightShoulder], [L.rightShoulder, L.rightElbow], [L.rightElbow, L.rightWrist],
           [L.groin, L.leftKnee], [L.leftKnee, L.leftAnkle],
           [L.groin, L.rightKnee], [L.rightKnee, L.rightAnkle]
         ];
         const arr = [];
-        for (const [a, b] of pairs) arr.push(a.x, a.y, a.z, b.x, b.y, b.z);
+        for (const [a, b] of pairs) {
+          if (a && b) arr.push(a.x, a.y, a.z, b.x, b.y, b.z);
+        }
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+        const xray = document.getElementById('kx-ar-xray')?.checked ?? true;
         kx.guideLinesObj = new THREE.LineSegments(
           g,
-          new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.65, depthTest: false })
+          new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.78, depthTest: !xray })
         );
         kx.guideLinesObj.renderOrder = 997;
         kx.pinGroup.add(kx.guideLinesObj);
       }
+
+      function buildFrontOrientationArrow() {
+        if (kx.frontArrowObj) {
+          kx.frontArrowObj.geometry?.dispose();
+          kx.frontArrowObj.material?.dispose();
+          kx.pinGroup.remove(kx.frontArrowObj);
+          kx.frontArrowObj = null;
+        }
+        const shapePts = [
+          new THREE.Vector3(0, 0.012, 0.56),
+          new THREE.Vector3(-0.14, 0.012, 0.38),
+          new THREE.Vector3(-0.05, 0.012, 0.38),
+          new THREE.Vector3(-0.05, 0.012, 0.22),
+          new THREE.Vector3(0.05, 0.012, 0.22),
+          new THREE.Vector3(0.05, 0.012, 0.38),
+          new THREE.Vector3(0.14, 0.012, 0.38),
+          new THREE.Vector3(0, 0.012, 0.56)
+        ];
+        const g = new THREE.BufferGeometry().setFromPoints(shapePts);
+        const arrowLine = new THREE.Line(
+          g,
+          new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.9, depthTest: false })
+        );
+        arrowLine.renderOrder = 996;
+        kx.pinGroup.add(arrowLine);
+        kx.frontArrowObj = arrowLine;
+      }
+
       function buildLandmarkPins(landmarks) {
         clearLandmarkPins();
-        const sphereGeo = new THREE.SphereGeometry(0.026, 16, 16);
-        const ringGeo = new THREE.RingGeometry(0.032, 0.042, 24);
+        const xray = document.getElementById('kx-ar-xray')?.checked ?? true;
         for (const [key, cfg] of Object.entries(PIN_CONFIG)) {
+          if (!landmarks[key]) continue;
+          const r = cfg.size || 0.024;
           const sphere = new THREE.Mesh(
-            sphereGeo.clone(),
-            new THREE.MeshBasicMaterial({ color: cfg.color, depthTest: false, transparent: true, opacity: 0.95 })
+            new THREE.SphereGeometry(r, 20, 20),
+            new THREE.MeshBasicMaterial({ color: cfg.color, depthTest: !xray, transparent: true, opacity: 0.96 })
           );
           sphere.position.copy(landmarks[key]);
           sphere.renderOrder = 999;
           sphere.userData.pinKey = key;
+          sphere.userData.baseColor = cfg.color;
           const halo = new THREE.Mesh(
-            ringGeo.clone(),
-            new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.55 })
+            new THREE.RingGeometry(r * 1.25, r * 1.65, 28),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, depthTest: !xray, transparent: true, opacity: 0.65 })
           );
           halo.renderOrder = 998;
           sphere.add(halo);
           kx.pinGroup.add(sphere);
           kx.pinMeshes[key] = sphere;
         }
+        buildFrontOrientationArrow();
         updatePinGuideLines();
       }
       function laplacianSmoothSkinWeights(indexArr, vertCount, numBones, skinIndices, skinWeights, iterations = 2) {
@@ -21180,16 +21487,22 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           kx.skeletonHelper.dispose?.();
           kx.skeletonHelper = null;
         }
-        const rootBone = kx.rigData?.bones?.hips;
-        if (!rootBone) return;
-        const helper = new THREE.SkeletonHelper(rootBone);
-        helper.visible = kx.showSkeleton;
-        scene.add(helper);
-        kx.skeletonHelper = helper;
+        const rootObj = kx.targetObject || kx.rigData?.bones?.hips;
+        if (!rootObj) return;
+        try {
+          const helper = new THREE.SkeletonHelper(rootObj);
+          helper.visible = kx.showSkeleton;
+          scene.add(helper);
+          kx.skeletonHelper = helper;
+        } catch (err) {
+          console.warn('[Kinetix SkeletonHelper]', err);
+        }
       }
       function attachToModel(obj3d, opts = {}) {
         if (!obj3d) return null;
         kx.targetObject = obj3d;
+        kx.faceScanDone = false;
+        kx.faceMorphs = [];
         const bones = [];
         let verts = 0;
         obj3d.traverse((n) => {
@@ -21202,6 +21515,13 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
         const rec = recognizeSkeleton(bones);
         if (rec.isHumanoid) {
           kx.rigData = calibrateUniversalRig(obj3d, rec.boneMap);
+          kx.enabled = true;
+          kx.playing = true;
+          kx.autoRigMode = false;
+          if (kx.autoHumanLife) { kx.activeMotion = 'idle'; kx.time = 0; }
+          kx.faceScanDone = false;
+          kx.nextBlinkAt = 2.8;
+          kx.blinkStartedAt = -1;
           kx.diagnostics = {
             schema: rec.schema,
             bindPose: kx.rigData.poseLabel,
@@ -21212,7 +21532,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           rebuildSkeletonHelper();
           if (kx.showWeights) applyWeightHeatmap(true);
           if (opts.toast !== false && typeof showToast === 'function') {
-            showToast(`Kinetix v3 calibrated ${rec.schema} rig (${Object.keys(rec.boneMap).length}/19 bones)`);
+            showToast(`Kinetix v4 calibrated ${rec.schema} rig (${Object.keys(rec.boneMap).length}/19 bones)`);
           }
         } else {
           kx.rigData = null;
@@ -21228,236 +21548,363 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
       }
       function prepareAutoRigFromObject(obj3d, fileName = 'Uploaded_Character') {
         if (!obj3d) return false;
-        obj3d.updateMatrixWorld(true);
-        const parts = [];
-        const box = new THREE.Box3();
-        let totalVerts = 0;
-        obj3d.traverse((m) => {
-          if (m.isMesh && m.geometry?.attributes?.position) {
-            const g = m.geometry.clone();
-            g.applyMatrix4(m.matrixWorld);
-            if (!g.attributes.normal) g.computeVertexNormals();
-            g.computeBoundingBox();
-            box.union(g.boundingBox);
-            totalVerts += g.attributes.position.count;
-            parts.push({ geometry: g, material: m.material, name: m.name || 'MeshPart' });
+        try {
+          if (typeof customCharacterMount !== 'undefined' && customCharacterMount) {
+            customCharacterMount.visible = true;
           }
-        });
-        if (!parts.length) return false;
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        const scale = size.y > 0.001 ? TARGET_HEIGHT / size.y : 1;
-        const normMat = new THREE.Matrix4()
-          .makeScale(scale, scale, scale)
-          .multiply(new THREE.Matrix4().makeTranslation(-center.x, -box.min.y, -center.z));
-        for (const p of parts) {
-          p.geometry.applyMatrix4(normMat);
-          p.geometry.computeBoundingBox();
+          obj3d.updateMatrixWorld(true);
+          const parts = [];
+          const box = new THREE.Box3();
+          let totalVerts = 0;
+          obj3d.traverse((m) => {
+            if (m.isMesh && m.geometry?.attributes?.position && m.geometry.attributes.position.count > 0) {
+              const g = m.geometry.clone();
+              g.applyMatrix4(m.matrixWorld);
+              if (!g.attributes.normal) g.computeVertexNormals();
+              g.computeBoundingBox();
+              box.union(g.boundingBox);
+              totalVerts += g.attributes.position.count;
+              parts.push({ geometry: g, material: m.material, name: m.name || 'MeshPart' });
+            }
+          });
+          if (!parts.length) return false;
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const scale = size.y > 0.001 ? TARGET_HEIGHT / size.y : 1;
+          const normMat = new THREE.Matrix4()
+            .makeScale(scale, scale, scale)
+            .multiply(new THREE.Matrix4().makeTranslation(-center.x, -box.min.y, -center.z));
+          for (const p of parts) {
+            p.geometry.applyMatrix4(normMat);
+            p.geometry.computeBoundingBox();
+            p.geometry.computeBoundingSphere();
+          }
+          const orientInfo = detectAndNormalizeFrontOrientation(parts);
+          let liveObj = obj3d;
+          if (typeof customCharacterMount !== 'undefined' && obj3d === customCharacterMount) {
+            liveObj = customCharacterMount.children.find(c => c.visible && c.name !== 'Kinetix_AutoRigged_Character')
+              || customCharacterMount.children.find(c => c.visible)
+              || customCharacterMount.children[0]
+              || obj3d;
+          }
+          if (liveObj && liveObj !== scene) {
+            liveObj.visible = true;
+            if (typeof customCharacterMount !== 'undefined' && liveObj !== customCharacterMount && liveObj.parent !== customCharacterMount) {
+              customCharacterMount.add(liveObj);
+            }
+            liveObj.updateMatrixWorld(true);
+            const curBox = new THREE.Box3().setFromObject(liveObj);
+            const curSize = curBox.getSize(new THREE.Vector3());
+            if (curSize.y > 0.001 && Math.abs(curSize.y - TARGET_HEIGHT) > 0.14) {
+              liveObj.scale.multiplyScalar(TARGET_HEIGHT / curSize.y);
+            }
+            if (orientInfo.appliedYawDeg) {
+              liveObj.rotation.y += THREE.MathUtils.degToRad(orientInfo.appliedYawDeg);
+            }
+            liveObj.updateMatrixWorld(true);
+            const lb = new THREE.Box3().setFromObject(liveObj);
+            if (!lb.isEmpty()) {
+              const lc = lb.getCenter(new THREE.Vector3());
+              liveObj.position.x -= lc.x;
+              liveObj.position.z -= lc.z;
+              liveObj.position.y -= lb.min.y;
+              liveObj.updateMatrixWorld(true);
+            }
+          }
+          const detected = analyzeHumanoidAnatomy(parts);
+          kx.staticSource = { fileName, totalVerts, parts, liveObj };
+          kx.landmarks = detected.landmarks;
+          kx.initialLandmarks = Object.fromEntries(Object.entries(detected.landmarks).map(([key, value]) => [key, value.clone()]));
+          kx.landmarkUndo = [];
+          kx.landmarkRedo = [];
+          kx.selectedPin = null;
+          kx.autoRigMode = true;
+          buildLandmarkPins(kx.landmarks);
+          const bar = document.getElementById('kinetix-autorig-bar');
+          if (bar) bar.classList.remove('hidden');
+          const badge = document.getElementById('kx-ar-confidence-badge');
+          if (badge) badge.textContent = `ESTIMATED · ${detected.poseLabel} · REVIEW PINS`;
+          const statusTxt = document.getElementById('kx-ar-status-text');
+          if (statusTxt) {
+            statusTxt.textContent = `Estimated 15 joint landmarks from mesh geometry (${detected.poseLabel}${orientInfo.appliedYawDeg ? `, auto-rotated ${orientInfo.appliedYawDeg}°` : ''}). Review and correct every pin before generating the 19-bone rig.`;
+          }
+          if (typeof showToast === 'function') {
+            showToast(`Kinetix estimated joint landmarks (${detected.poseLabel}). Review pins before rigging.`);
+          }
+          return true;
+        } catch (err) {
+          console.error('[Kinetix Auto-Rig Prepare]', err);
+          if (typeof showToast === 'function') {
+            showToast(`Auto-Rig detection notice: ${err?.message || 'Check mesh geometry'}`);
+          }
+          return false;
         }
-        const detected = analyzeHumanoidAnatomy(parts);
-        kx.staticSource = { fileName, totalVerts, parts };
-        kx.landmarks = detected.landmarks;
-        kx.autoRigMode = true;
-        buildLandmarkPins(kx.landmarks);
-        const bar = document.getElementById('kinetix-autorig-bar');
-        if (bar) bar.classList.remove('hidden');
-        if (typeof showToast === 'function') {
-          showToast(`Kinetix Auto-Rig pins snapped (${detected.poseLabel}) — drag joints or Generate 19-Bone Rig`);
-        }
-        return true;
       }
+
       function generate19BoneAutoRig(targetContainer = null) {
-        if (!kx.staticSource || !kx.landmarks) return null;
-        const L = kx.landmarks;
-        const H = TARGET_HEIGHT;
-        const shoulderMidY = (L.leftShoulder.y + L.rightShoulder.y) * 0.5;
-        const shoulderMidZ = (L.leftShoulder.z + L.rightShoulder.z) * 0.5;
-        const hipsY = L.groin.y + 0.055 * H;
-        const neckY = L.chin.y - 0.025 * H;
-        const hipX = Math.max(0.052 * H, (Math.abs(L.leftKnee.x) + Math.abs(L.rightKnee.x)) * 0.5);
-        const jointPos = {
-          hips:          new THREE.Vector3(0, hipsY, L.groin.z),
-          spine:         new THREE.Vector3(0, THREE.MathUtils.lerp(hipsY, shoulderMidY, 0.36), THREE.MathUtils.lerp(L.groin.z, shoulderMidZ, 0.36)),
-          chest:         new THREE.Vector3(0, THREE.MathUtils.lerp(hipsY, shoulderMidY, 0.76), THREE.MathUtils.lerp(L.groin.z, shoulderMidZ, 0.76)),
-          neck:          new THREE.Vector3(0, neckY, L.chin.z),
-          head:          new THREE.Vector3(0, Math.min(H - 0.05, L.chin.y + 0.06 * H), L.chin.z),
-          leftShoulder:  new THREE.Vector3(L.leftShoulder.x * 0.42, shoulderMidY, shoulderMidZ),
-          leftUpperArm:  L.leftShoulder.clone(),
-          leftForeArm:   L.leftElbow.clone(),
-          leftHand:      L.leftWrist.clone(),
-          rightShoulder: new THREE.Vector3(L.rightShoulder.x * 0.42, shoulderMidY, shoulderMidZ),
-          rightUpperArm: L.rightShoulder.clone(),
-          rightForeArm:  L.rightElbow.clone(),
-          rightHand:     L.rightWrist.clone(),
-          leftUpLeg:     new THREE.Vector3(hipX, L.groin.y + 0.020 * H, L.groin.z),
-          leftLeg:       L.leftKnee.clone(),
-          leftFoot:      L.leftAnkle.clone(),
-          rightUpLeg:    new THREE.Vector3(-hipX, L.groin.y + 0.020 * H, L.groin.z),
-          rightLeg:      L.rightKnee.clone(),
-          rightFoot:     L.rightAnkle.clone()
-        };
-        const boneMap = {};
-        const boneArray = [];
-        for (const name of CANONICAL_BONES) {
-          const b = new THREE.Bone();
-          b.name = name;
-          boneMap[name] = b;
-          boneArray.push(b);
+        if (!kx.staticSource || !kx.landmarks || !Array.isArray(kx.staticSource.parts) || kx.staticSource.parts.length === 0) {
+          if (typeof showToast === 'function') showToast('Load a 3D mesh and detect joint pins first.');
+          return null;
         }
-        for (const name of CANONICAL_BONES) {
-          const pName = BONE_PARENTS[name];
-          if (!pName) boneMap[name].position.copy(jointPos[name]);
-          else {
-            boneMap[name].position.subVectors(jointPos[name], jointPos[pName]);
-            boneMap[pName].add(boneMap[name]);
+        try {
+          const L = kx.landmarks || {};
+          const H = TARGET_HEIGHT;
+          const ptOr = (pt, fx, fy, fz) =>
+            (pt && Number.isFinite(pt.x) && Number.isFinite(pt.y) && Number.isFinite(pt.z))
+              ? pt.clone()
+              : new THREE.Vector3(fx, fy, fz);
+
+          const pLeftSh  = ptOr(L.leftShoulder,  0.18, 0.79 * H, 0);
+          const pRightSh = ptOr(L.rightShoulder, -0.18, 0.79 * H, 0);
+          const pLeftEl  = ptOr(L.leftElbow,     0.42, 0.79 * H, 0);
+          const pRightEl = ptOr(L.rightElbow,    -0.42, 0.79 * H, 0);
+          const pLeftWr  = ptOr(L.leftWrist,     0.68, 0.79 * H, 0);
+          const pRightWr = ptOr(L.rightWrist,    -0.68, 0.79 * H, 0);
+          const pGroin   = ptOr(L.groin,         0, 0.475 * H, 0);
+          const pChin    = ptOr(L.chin,          0, 0.86 * H, 0);
+          const pLeftKn  = ptOr(L.leftKnee,      0.11, 0.255 * H, 0);
+          const pRightKn = ptOr(L.rightKnee,     -0.11, 0.255 * H, 0);
+          const pLeftAnk = ptOr(L.leftAnkle,     0.11, 0.052 * H, 0);
+          const pRightAnk= ptOr(L.rightAnkle,    -0.11, 0.052 * H, 0);
+
+          const shoulderMidY = (pLeftSh.y + pRightSh.y) * 0.5;
+          const shoulderMidZ = (pLeftSh.z + pRightSh.z) * 0.5;
+          const hipsY = pGroin.y + 0.052 * H;
+          const neckY = pChin.y - 0.022 * H;
+          const spinePos = (L.spine && Number.isFinite(L.spine.y))
+            ? L.spine.clone()
+            : new THREE.Vector3(0, THREE.MathUtils.lerp(hipsY, shoulderMidY, 0.36), THREE.MathUtils.lerp(pGroin.z, shoulderMidZ, 0.36));
+          const chestPos = (L.chest && Number.isFinite(L.chest.y))
+            ? L.chest.clone()
+            : new THREE.Vector3(0, THREE.MathUtils.lerp(hipsY, shoulderMidY, 0.75), THREE.MathUtils.lerp(pGroin.z, shoulderMidZ, 0.75));
+          const headPos = (L.head && Number.isFinite(L.head.y))
+            ? L.head.clone()
+            : new THREE.Vector3(0, Math.min(H - 0.05, pChin.y + 0.06 * H), pChin.z);
+          const hipX = Math.max(0.052 * H, (Math.abs(pLeftKn.x) + Math.abs(pRightKn.x)) * 0.5);
+
+          const jointPos = {
+            hips:          new THREE.Vector3(0, hipsY, pGroin.z),
+            spine:         spinePos,
+            chest:         chestPos,
+            neck:          new THREE.Vector3(0, neckY, pChin.z),
+            head:          headPos,
+            leftShoulder:  new THREE.Vector3(pLeftSh.x * 0.42, shoulderMidY, shoulderMidZ),
+            leftUpperArm:  pLeftSh.clone(),
+            leftForeArm:   pLeftEl.clone(),
+            leftHand:      pLeftWr.clone(),
+            rightShoulder: new THREE.Vector3(pRightSh.x * 0.42, shoulderMidY, shoulderMidZ),
+            rightUpperArm: pRightSh.clone(),
+            rightForeArm:  pRightEl.clone(),
+            rightHand:     pRightWr.clone(),
+            leftUpLeg:     new THREE.Vector3(hipX, pGroin.y + 0.020 * H, pGroin.z),
+            leftLeg:       pLeftKn.clone(),
+            leftFoot:      pLeftAnk.clone(),
+            rightUpLeg:    new THREE.Vector3(-hipX, pGroin.y + 0.020 * H, pGroin.z),
+            rightLeg:      pRightKn.clone(),
+            rightFoot:     pRightAnk.clone()
+          };
+
+          const boneMap = {};
+          const boneArray = [];
+          for (const name of CANONICAL_BONES) {
+            const b = new THREE.Bone();
+            b.name = name;
+            boneMap[name] = b;
+            boneArray.push(b);
           }
-        }
-        const outGroup = new THREE.Group();
-        outGroup.name = 'Kinetix_AutoRigged_Character';
-        outGroup.add(boneMap.hips);
-        const host = targetContainer || customCharacterMount;
-        host.clear();
-        host.add(outGroup);
-        host.updateMatrixWorld(true);
-        const skeleton = new THREE.Skeleton(boneArray);
-        skeleton.calculateInverses();
-        const NUM_BONES = CANONICAL_BONES.length;
-        const segs = new Float32Array(NUM_BONES * 6);
-        const setSeg = (idx, a, b) => {
-          segs[idx*6+0] = a.x; segs[idx*6+1] = a.y; segs[idx*6+2] = a.z;
-          segs[idx*6+3] = b.x; segs[idx*6+4] = b.y; segs[idx*6+5] = b.z;
-        };
-        const handDirL = new THREE.Vector3().subVectors(jointPos.leftHand, jointPos.leftForeArm).normalize();
-        const handDirR = new THREE.Vector3().subVectors(jointPos.rightHand, jointPos.rightForeArm).normalize();
-        setSeg(0,  jointPos.hips,          jointPos.spine);
-        setSeg(1,  jointPos.spine,         jointPos.chest);
-        setSeg(2,  jointPos.chest,         jointPos.neck);
-        setSeg(3,  jointPos.neck,          jointPos.head);
-        setSeg(4,  jointPos.head,          new THREE.Vector3(0, H, jointPos.head.z));
-        setSeg(5,  jointPos.leftShoulder,  jointPos.leftUpperArm);
-        setSeg(6,  jointPos.leftUpperArm,  jointPos.leftForeArm);
-        setSeg(7,  jointPos.leftForeArm,   jointPos.leftHand);
-        setSeg(8,  jointPos.leftHand,      jointPos.leftHand.clone().addScaledVector(handDirL, 0.14));
-        setSeg(9,  jointPos.rightShoulder, jointPos.rightUpperArm);
-        setSeg(10, jointPos.rightUpperArm, jointPos.rightForeArm);
-        setSeg(11, jointPos.rightForeArm,  jointPos.rightHand);
-        setSeg(12, jointPos.rightHand,     jointPos.rightHand.clone().addScaledVector(handDirR, 0.14));
-        setSeg(13, jointPos.leftUpLeg,     jointPos.leftLeg);
-        setSeg(14, jointPos.leftLeg,       jointPos.leftFoot);
-        setSeg(15, jointPos.leftFoot,      new THREE.Vector3(jointPos.leftFoot.x, 0.0, jointPos.leftFoot.z + 0.12));
-        setSeg(16, jointPos.rightUpLeg,    jointPos.rightLeg);
-        setSeg(17, jointPos.rightLeg,      jointPos.rightFoot);
-        setSeg(18, jointPos.rightFoot,     new THREE.Vector3(jointPos.rightFoot.x, 0.0, jointPos.rightFoot.z + 0.12));
-        const distSqToSeg = (px, py, pz, idx) => {
-          const o = idx * 6;
-          const ax = segs[o], ay = segs[o+1], az = segs[o+2];
-          const bx = segs[o+3] - ax, by = segs[o+4] - ay, bz = segs[o+5] - az;
-          const vx = px - ax, vy = py - ay, vz = pz - az;
-          const len2 = bx*bx + by*by + bz*bz;
-          let t = len2 > 1e-8 ? (vx*bx + vy*by + vz*bz) / len2 : 0;
-          if (t < 0) t = 0; else if (t > 1) t = 1;
-          const dx = vx - t*bx, dy = vy - t*by, dz = vz - t*bz;
-          return dx*dx + dy*dy + dz*dz;
-        };
-        const ZONE_HEAD = [2, 3, 4], ZONE_TORSO = [0, 1, 2, 3, 5, 9], ZONE_TORSO_LOW = [0, 1, 13, 16];
-        const ZONE_ARM_L = [2, 5, 6, 7, 8], ZONE_ARM_L_OUT = [5, 6, 7, 8];
-        const ZONE_ARM_R = [2, 9, 10, 11, 12], ZONE_ARM_R_OUT = [9, 10, 11, 12];
-        const ZONE_LEG_L = [0, 13, 14, 15], ZONE_LEG_R = [0, 16, 17, 18];
-        const shoulderXPos = Math.abs(jointPos.leftUpperArm.x);
-        const armLowY = Math.min(jointPos.leftUpperArm.y, jointPos.leftHand.y) - 0.14;
-        const armHighY = Math.max(jointPos.leftUpperArm.y, jointPos.leftHand.y) + 0.15;
-        for (const part of kx.staticSource.parts) {
-          const geom = part.geometry.clone();
-          const count = geom.attributes.position.count;
-          const posArr = geom.attributes.position.array;
-          const skinIndices = new Uint16Array(count * 4);
-          const skinWeights = new Float32Array(count * 4);
-          for (let i = 0; i < count; i++) {
-            const p3 = i * 3;
-            const vx = posArr[p3], vy = posArr[p3 + 1], vz = posArr[p3 + 2];
-            const absX = vx < 0 ? -vx : vx;
-            let candidates, sharpness = 2.4;
-            if (vy < L.groin.y - 0.025) {
-              candidates = vx >= 0 ? ZONE_LEG_L : ZONE_LEG_R;
-              sharpness = 2.8;
-            } else if (vy >= neckY - 0.015 && absX < shoulderXPos * 0.92) {
-              candidates = ZONE_HEAD;
-              sharpness = 2.6;
-            } else if (absX > shoulderXPos * 0.78 && vy >= armLowY && vy <= armHighY) {
-              const dArm = vx > 0
-                ? Math.min(distSqToSeg(vx, vy, vz, 6), distSqToSeg(vx, vy, vz, 7), distSqToSeg(vx, vy, vz, 8))
-                : Math.min(distSqToSeg(vx, vy, vz, 10), distSqToSeg(vx, vy, vz, 11), distSqToSeg(vx, vy, vz, 12));
-              const dTorso = Math.min(distSqToSeg(vx, vy, vz, 0), distSqToSeg(vx, vy, vz, 1), distSqToSeg(vx, vy, vz, 2));
-              if (absX > shoulderXPos * 1.28 || dArm < dTorso * 1.2) {
-                candidates = vx > 0 ? (absX > shoulderXPos * 1.28 ? ZONE_ARM_L_OUT : ZONE_ARM_L)
-                                    : (absX > shoulderXPos * 1.28 ? ZONE_ARM_R_OUT : ZONE_ARM_R);
-                sharpness = 2.7;
-              } else candidates = ZONE_TORSO;
-            } else if (vy < L.groin.y + 0.07) {
-              if (absX < 0.032) { candidates = ZONE_TORSO_LOW; sharpness = 2.1; }
-              else { candidates = vx >= 0 ? ZONE_LEG_L : ZONE_LEG_R; sharpness = 2.3; }
-            } else {
-              candidates = ZONE_TORSO;
-              sharpness = 2.2;
+          for (const name of CANONICAL_BONES) {
+            const pName = BONE_PARENTS[name];
+            if (!pName) boneMap[name].position.copy(jointPos[name]);
+            else {
+              boneMap[name].position.subVectors(jointPos[name], jointPos[pName]);
+              boneMap[pName].add(boneMap[name]);
             }
-            let i0 = candidates[0], i1 = 0, i2 = 0, i3 = 0;
-            let w0 = -1, w1 = -1, w2 = -1, w3 = -1;
-            for (let c = 0; c < candidates.length; c++) {
-              const bIdx = candidates[c];
-              let d2 = distSqToSeg(vx, vy, vz, bIdx);
-              if (bIdx === 0 && vy >= L.groin.y - 0.03 && vy <= L.groin.y + 0.085) d2 *= 0.60;
-              if ((bIdx === 15 || bIdx === 18) && vy < jointPos.leftFoot.y) d2 *= 0.42;
-              if ((bIdx === 5 || bIdx === 9) && absX < shoulderXPos * 0.45) d2 *= 2.8;
-              const w = 1.0 / Math.pow(d2 + 0.00065, sharpness);
-              if (w > w0) { w3 = w2; i3 = i2; w2 = w1; i2 = i1; w1 = w0; i1 = i0; w0 = w; i0 = bIdx; }
-              else if (w > w1) { w3 = w2; i3 = i2; w2 = w1; i2 = i1; w1 = w; i1 = bIdx; }
-              else if (w > w2) { w3 = w2; i3 = i2; w2 = w; i2 = bIdx; }
-              else if (w > w3) { w3 = w; i3 = bIdx; }
+          }
+
+          const outGroup = new THREE.Group();
+          outGroup.name = 'Kinetix_AutoRigged_Character';
+          outGroup.add(boneMap.hips);
+          const host = targetContainer || customCharacterMount;
+          host.clear();
+          host.add(outGroup);
+          host.updateMatrixWorld(true);
+
+          const skeleton = new THREE.Skeleton(boneArray);
+          skeleton.calculateInverses();
+          skeleton.update();
+
+          const NUM_BONES = CANONICAL_BONES.length;
+          const segs = new Float32Array(NUM_BONES * 6);
+          const setSeg = (idx, a, b) => {
+            segs[idx*6+0] = a.x; segs[idx*6+1] = a.y; segs[idx*6+2] = a.z;
+            segs[idx*6+3] = b.x; segs[idx*6+4] = b.y; segs[idx*6+5] = b.z;
+          };
+          const handDirL = new THREE.Vector3().subVectors(jointPos.leftHand, jointPos.leftForeArm);
+          if (handDirL.lengthSq() > 1e-6) handDirL.normalize(); else handDirL.set(1, 0, 0);
+          const handDirR = new THREE.Vector3().subVectors(jointPos.rightHand, jointPos.rightForeArm);
+          if (handDirR.lengthSq() > 1e-6) handDirR.normalize(); else handDirR.set(-1, 0, 0);
+
+          setSeg(0,  jointPos.hips,          jointPos.spine);
+          setSeg(1,  jointPos.spine,         jointPos.chest);
+          setSeg(2,  jointPos.chest,         jointPos.neck);
+          setSeg(3,  jointPos.neck,          jointPos.head);
+          setSeg(4,  jointPos.head,          new THREE.Vector3(0, H, jointPos.head.z));
+          setSeg(5,  jointPos.leftShoulder,  jointPos.leftUpperArm);
+          setSeg(6,  jointPos.leftUpperArm,  jointPos.leftForeArm);
+          setSeg(7,  jointPos.leftForeArm,   jointPos.leftHand);
+          setSeg(8,  jointPos.leftHand,      jointPos.leftHand.clone().addScaledVector(handDirL, 0.14));
+          setSeg(9,  jointPos.rightShoulder, jointPos.rightUpperArm);
+          setSeg(10, jointPos.rightUpperArm, jointPos.rightForeArm);
+          setSeg(11, jointPos.rightForeArm,  jointPos.rightHand);
+          setSeg(12, jointPos.rightHand,     jointPos.rightHand.clone().addScaledVector(handDirR, 0.14));
+          setSeg(13, jointPos.leftUpLeg,     jointPos.leftLeg);
+          setSeg(14, jointPos.leftLeg,       jointPos.leftFoot);
+          setSeg(15, jointPos.leftFoot,      new THREE.Vector3(jointPos.leftFoot.x, 0.0, jointPos.leftFoot.z + 0.12));
+          setSeg(16, jointPos.rightUpLeg,    jointPos.rightLeg);
+          setSeg(17, jointPos.rightLeg,      jointPos.rightFoot);
+          setSeg(18, jointPos.rightFoot,     new THREE.Vector3(jointPos.rightFoot.x, 0.0, jointPos.rightFoot.z + 0.12));
+
+          const distSqToSeg = (px, py, pz, idx) => {
+            const o = idx * 6;
+            const ax = segs[o], ay = segs[o+1], az = segs[o+2];
+            const bx = segs[o+3] - ax, by = segs[o+4] - ay, bz = segs[o+5] - az;
+            const vx = px - ax, vy = py - ay, vz = pz - az;
+            const len2 = bx*bx + by*by + bz*bz;
+            let t = len2 > 1e-8 ? (vx*bx + vy*by + vz*bz) / len2 : 0;
+            if (t < 0) t = 0; else if (t > 1) t = 1;
+            const dx = vx - t*bx, dy = vy - t*by, dz = vz - t*bz;
+            return dx*dx + dy*dy + dz*dz;
+          };
+
+          const ZONE_HEAD = [2, 3, 4], ZONE_TORSO = [0, 1, 2, 3, 5, 9], ZONE_TORSO_LOW = [0, 1, 13, 16];
+          const ZONE_ARM_L = [2, 5, 6, 7, 8], ZONE_ARM_L_OUT = [5, 6, 7, 8];
+          const ZONE_ARM_R = [2, 9, 10, 11, 12], ZONE_ARM_R_OUT = [9, 10, 11, 12];
+          const ZONE_LEG_L = [0, 13, 14, 15], ZONE_LEG_R = [0, 16, 17, 18];
+          const shoulderXPos = Math.abs(jointPos.leftUpperArm.x);
+          const armLowY = Math.min(jointPos.leftUpperArm.y, jointPos.leftHand.y, jointPos.rightUpperArm.y, jointPos.rightHand.y) - 0.14;
+          const armHighY = Math.max(jointPos.leftUpperArm.y, jointPos.leftForeArm.y, jointPos.leftHand.y, jointPos.rightUpperArm.y, jointPos.rightForeArm.y, jointPos.rightHand.y) + 0.15;
+
+          const identityBindMat = new THREE.Matrix4();
+          for (const part of kx.staticSource.parts) {
+            if (!part || !part.geometry || !part.geometry.attributes?.position) continue;
+            const geom = part.geometry.clone();
+            const count = geom.attributes.position.count;
+            if (!count) continue;
+            if (!geom.attributes.normal) geom.computeVertexNormals();
+            const posArr = geom.attributes.position.array;
+            const skinIndices = new Uint16Array(count * 4);
+            const skinWeights = new Float32Array(count * 4);
+            for (let i = 0; i < count; i++) {
+              const p3 = i * 3;
+              const vx = posArr[p3], vy = posArr[p3 + 1], vz = posArr[p3 + 2];
+              const absX = vx < 0 ? -vx : vx;
+              let candidates, sharpness = 2.4;
+              if (vy < pGroin.y - 0.025) {
+                candidates = vx >= 0 ? ZONE_LEG_L : ZONE_LEG_R;
+                sharpness = 2.8;
+              } else if (vy >= neckY - 0.015 && absX < shoulderXPos * 0.92) {
+                candidates = ZONE_HEAD;
+                sharpness = 2.6;
+              } else if (absX > shoulderXPos * 0.78 && vy >= armLowY && vy <= armHighY) {
+                const dArm = vx > 0
+                  ? Math.min(distSqToSeg(vx, vy, vz, 6), distSqToSeg(vx, vy, vz, 7), distSqToSeg(vx, vy, vz, 8))
+                  : Math.min(distSqToSeg(vx, vy, vz, 10), distSqToSeg(vx, vy, vz, 11), distSqToSeg(vx, vy, vz, 12));
+                const dTorso = Math.min(distSqToSeg(vx, vy, vz, 0), distSqToSeg(vx, vy, vz, 1), distSqToSeg(vx, vy, vz, 2));
+                if (absX > shoulderXPos * 1.28 || dArm < dTorso * 1.2) {
+                  candidates = vx > 0 ? (absX > shoulderXPos * 1.28 ? ZONE_ARM_L_OUT : ZONE_ARM_L)
+                                      : (absX > shoulderXPos * 1.28 ? ZONE_ARM_R_OUT : ZONE_ARM_R);
+                  sharpness = 2.7;
+                } else candidates = ZONE_TORSO;
+              } else if (vy < pGroin.y + 0.07) {
+                if (absX < 0.032) { candidates = ZONE_TORSO_LOW; sharpness = 2.1; }
+                else { candidates = vx >= 0 ? ZONE_LEG_L : ZONE_LEG_R; sharpness = 2.3; }
+              } else {
+                candidates = ZONE_TORSO;
+                sharpness = 2.2;
+              }
+              let i0 = candidates[0], i1 = 0, i2 = 0, i3 = 0;
+              let w0 = -1, w1 = -1, w2 = -1, w3 = -1;
+              for (let c = 0; c < candidates.length; c++) {
+                const bIdx = candidates[c];
+                let d2 = distSqToSeg(vx, vy, vz, bIdx);
+                if (bIdx === 0 && vy >= pGroin.y - 0.03 && vy <= pGroin.y + 0.085) d2 *= 0.60;
+                if ((bIdx === 15 || bIdx === 18) && vy < jointPos.leftFoot.y) d2 *= 0.42;
+                if ((bIdx === 5 || bIdx === 9) && absX < shoulderXPos * 0.45) d2 *= 2.8;
+                const w = 1.0 / Math.pow(d2 + 0.00065, sharpness);
+                if (w > w0) { w3 = w2; i3 = i2; w2 = w1; i2 = i1; w1 = w0; i1 = i0; w0 = w; i0 = bIdx; }
+                else if (w > w1) { w3 = w2; i3 = i2; w2 = w1; i2 = i1; w1 = w; i1 = bIdx; }
+                else if (w > w2) { w3 = w2; i3 = i2; w2 = w; i2 = bIdx; }
+                else if (w > w3) { w3 = w; i3 = bIdx; }
+              }
+              if (w0 <= 0) { w0 = 1; w1 = 0; w2 = 0; w3 = 0; }
+              const invSum = 1.0 / (Math.max(0, w0) + Math.max(0, w1) + Math.max(0, w2) + Math.max(0, w3));
+              const o4 = i * 4;
+              skinIndices[o4] = i0; skinIndices[o4+1] = Math.max(0, i1); skinIndices[o4+2] = Math.max(0, i2); skinIndices[o4+3] = Math.max(0, i3);
+              skinWeights[o4] = Math.max(0, w0) * invSum;
+              skinWeights[o4+1] = Math.max(0, w1) * invSum;
+              skinWeights[o4+2] = Math.max(0, w2) * invSum;
+              skinWeights[o4+3] = Math.max(0, w3) * invSum;
             }
-            if (w0 <= 0) { w0 = 1; w1 = 0; w2 = 0; w3 = 0; }
-            const invSum = 1.0 / (Math.max(0, w0) + Math.max(0, w1) + Math.max(0, w2) + Math.max(0, w3));
-            const o4 = i * 4;
-            skinIndices[o4] = i0; skinIndices[o4+1] = Math.max(0, i1); skinIndices[o4+2] = Math.max(0, i2); skinIndices[o4+3] = Math.max(0, i3);
-            skinWeights[o4] = Math.max(0, w0) * invSum;
-            skinWeights[o4+1] = Math.max(0, w1) * invSum;
-            skinWeights[o4+2] = Math.max(0, w2) * invSum;
-            skinWeights[o4+3] = Math.max(0, w3) * invSum;
+            if (geom.index && geom.index.array && geom.index.array.length >= 3 && count <= 180000) {
+              laplacianSmoothSkinWeights(geom.index.array, count, NUM_BONES, skinIndices, skinWeights, 3);
+            }
+            geom.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(skinIndices, 4));
+            geom.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skinWeights, 4));
+            geom.computeBoundingBox();
+            geom.computeBoundingSphere();
+            const mat = Array.isArray(part.material)
+              ? part.material.map(m => (m && typeof m.clone === 'function' ? m.clone() : new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.45 })))
+              : ((part.material && typeof part.material.clone === 'function') ? part.material.clone() : new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.45 }));
+            const sm = new THREE.SkinnedMesh(geom, mat);
+            sm.name = part.name || 'SkinnedPart';
+            sm.castShadow = true;
+            sm.receiveShadow = true;
+            sm.frustumCulled = false;
+            outGroup.add(sm);
+            outGroup.updateMatrixWorld(true);
+            sm.bind(skeleton, identityBindMat);
           }
-          if (geom.index && count <= 180000) {
-            laplacianSmoothSkinWeights(geom.index.array, count, NUM_BONES, skinIndices, skinWeights, 2);
+
+          kx.autoRigMode = false;
+          clearLandmarkPins();
+          const bar = document.getElementById('kinetix-autorig-bar');
+          if (bar) bar.classList.add('hidden');
+          kx.targetObject = outGroup;
+          kx.rigData = calibrateUniversalRig(outGroup, boneMap);
+          kx.enabled = true;
+          kx.playing = true;
+          if (kx.autoHumanLife) { kx.activeMotion = 'idle'; kx.time = 0; }
+          kx.faceScanDone = false;
+          kx.nextBlinkAt = 2.8;
+          kx.blinkStartedAt = -1;
+          kx.diagnostics = {
+            schema: 'Kinetix Auto-Rig v4 (19-Bone)',
+            bindPose: kx.rigData.poseLabel,
+            bonesMatched: 19,
+            verticesCount: kx.staticSource.totalVerts,
+            lastSyncAt: new Date().toLocaleTimeString()
+          };
+          if (window.MCAssetManager && typeof window.MCAssetManager.registerAutoRiggedCharacter === 'function') {
+            const activeGender = typeof resolveLogicalMannequinKey === 'function' ? resolveLogicalMannequinKey() : 'Female';
+            window.MCAssetManager.registerAutoRiggedCharacter(activeGender, outGroup);
           }
-          geom.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(skinIndices, 4));
-          geom.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skinWeights, 4));
-          const mat = Array.isArray(part.material) ? part.material.map(m => m.clone()) : (part.material ? part.material.clone() : new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.45 }));
-          const sm = new THREE.SkinnedMesh(geom, mat);
-          sm.name = part.name;
-          sm.castShadow = true;
-          sm.receiveShadow = true;
-          sm.frustumCulled = false;
-          outGroup.add(sm);
-          sm.updateMatrixWorld(true);
-          sm.bind(skeleton, sm.matrixWorld.clone());
+          rebuildSkeletonHelper();
+          if (kx.showWeights) applyWeightHeatmap(true);
+          if (typeof showToast === 'function') {
+            showToast(`Generated 19-bone Kinetix rig (${kx.rigData.poseLabel}) with Laplacian skinning!`);
+          }
+          return outGroup;
+        } catch (err) {
+          console.error('[Kinetix Generate 19-Bone Rig]', err);
+          const statusTxt = document.getElementById('kx-ar-status-text');
+          if (statusTxt) statusTxt.textContent = `Rig generation notice: ${err?.message || 'Unable to bind skeleton'}`;
+          if (typeof showToast === 'function') {
+            showToast(`Auto-Rig notice: ${err?.message || 'Check mesh geometry'}`);
+          }
+          return null;
         }
-        kx.autoRigMode = false;
-        clearLandmarkPins();
-        const bar = document.getElementById('kinetix-autorig-bar');
-        if (bar) bar.classList.add('hidden');
-        kx.targetObject = outGroup;
-        kx.rigData = calibrateUniversalRig(outGroup, boneMap);
-        kx.diagnostics = {
-          schema: 'Kinetix Auto-Rig v3 (19-Bone)',
-          bindPose: kx.rigData.poseLabel,
-          bonesMatched: 19,
-          verticesCount: kx.staticSource.totalVerts,
-          lastSyncAt: new Date().toLocaleTimeString()
-        };
-        rebuildSkeletonHelper();
-        if (kx.showWeights) applyWeightHeatmap(true);
-        if (typeof showToast === 'function') {
-          showToast(`Generated 19-bone Kinetix rig (${kx.rigData.poseLabel}) with Laplacian skinning!`);
-        }
-        return outGroup;
       }
+
       function setMotionClip(motionName, syncPromptPose = true) {
         if (!MOTION_META[motionName]) return;
         if (kx.rigData) {
@@ -21556,6 +22003,40 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           { binary: true, animations: clip ? [clip] : [] }
         );
       }
+      // Facial blinking is applied only when the imported character actually exposes
+      // compatible blink morph targets. The engine never invents eyelid geometry.
+      function scanFaceLifeTargets(root) {
+        kx.faceMorphs = [];
+        kx.faceScanDone = true;
+        if (!root || typeof root.traverse !== 'function') return;
+        const blinkPattern = /(^|[._ -])(blink|eye.?close|close.?eye)([._ -]|$)/i;
+        root.traverse((node) => {
+          const dict = node.morphTargetDictionary;
+          const influences = node.morphTargetInfluences;
+          if (!dict || !influences) return;
+          for (const [name, index] of Object.entries(dict)) {
+            if (blinkPattern.test(name) && Number.isInteger(index) && index >= 0 && index < influences.length) {
+              kx.faceMorphs.push({ influences, index, name });
+            }
+          }
+        });
+      }
+      function updateFacialLife(t) {
+        if (!kx.autoHumanLife || !kx.faceMorphs.length) return;
+        if (kx.blinkStartedAt < 0 && t >= kx.nextBlinkAt) {
+          kx.blinkStartedAt = t;
+          kx.blinkDuration = 0.13 + Math.random() * 0.07;
+          kx.nextBlinkAt = t + 2.2 + Math.random() * 3.8;
+        }
+        let v = 0;
+        if (kx.blinkStartedAt >= 0) {
+          const u = (t - kx.blinkStartedAt) / Math.max(0.08, kx.blinkDuration);
+          if (u >= 1) kx.blinkStartedAt = -1;
+          else v = Math.sin(Math.PI * THREE.MathUtils.clamp(u, 0, 1));
+        }
+        kx.blinkValue = v;
+        for (const target of kx.faceMorphs) target.influences[target.index] = v;
+      }
       function updateFrame(dt, t, allowMotion, cam) {
         if (kx.autoRigMode) {
           for (const m of Object.values(kx.pinMeshes)) {
@@ -21564,6 +22045,8 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           return;
         }
         if (!kx.enabled || !kx.rigData || !allowMotion) return;
+        if (!kx.faceScanDone) scanFaceLifeTargets(kx.targetObject);
+        updateFacialLife(t);
         if (kx.playing) {
           kx.time += dt * kx.speed;
           kx.blendElapsed += dt;
@@ -21574,87 +22057,272 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           renderer.shadowMap.needsUpdate = true;
         }
       }
-      canvas.addEventListener('pointermove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        kx.pointerNDC.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-        kx.pointerNDC.y = -(((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1);
-        kx.lastPointerMoveTime = performance.now() * 0.001;
-        if (!kx.autoRigMode) return;
-        kx.raycaster.setFromCamera(kx.pointerNDC, camera);
-        if (kx.draggedPin) {
-          const hitPt = new THREE.Vector3();
-          if (kx.raycaster.ray.intersectPlane(kx.dragPlane, hitPt)) {
-            const key = kx.draggedPin.userData.pinKey;
-            hitPt.y = THREE.MathUtils.clamp(hitPt.y, 0.01, TARGET_HEIGHT);
-            const cfg = PIN_CONFIG[key];
-            const sym = document.getElementById('kx-ar-symmetry')?.checked ?? true;
-            if (!cfg.mirror && sym) hitPt.x = 0;
-            kx.landmarks[key].copy(hitPt);
-            kx.draggedPin.position.copy(hitPt);
-            if (cfg.mirror && sym) {
-              const mPos = new THREE.Vector3(-hitPt.x, hitPt.y, hitPt.z);
-              kx.landmarks[cfg.mirror].copy(mPos);
-              kx.pinMeshes[cfg.mirror].position.copy(mPos);
-            }
-            updatePinGuideLines();
+      // ---------------------------------------------------------------------
+      // Joint-pin interaction controller. Pin coordinates are stored in
+      // pinGroup-local space; ray/plane calculations are performed in world space.
+      // ---------------------------------------------------------------------
+      const pinEdit = (() => {
+        const $ = (id) => document.getElementById(id);
+        const cloneLandmarks = () => Object.fromEntries(Object.entries(kx.landmarks || {}).map(([key, value]) => [key, value.clone()]));
+        const restoreLandmarks = (snapshot) => {
+          if (!snapshot || !kx.landmarks) return;
+          for (const [key, value] of Object.entries(snapshot)) {
+            if (kx.landmarks[key]) kx.landmarks[key].copy(value);
+            if (kx.pinMeshes[key]) kx.pinMeshes[key].position.copy(value);
           }
-        }
-      });
-      canvas.addEventListener('pointerdown', (e) => {
-        if (!kx.autoRigMode) return;
-        const rect = canvas.getBoundingClientRect();
-        kx.pointerNDC.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-        kx.pointerNDC.y = -(((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1);
-        kx.raycaster.setFromCamera(kx.pointerNDC, camera);
-        const hits = kx.raycaster.intersectObjects(Object.values(kx.pinMeshes), false);
-        if (hits.length > 0) {
-          kx.draggedPin = hits[0].object;
-          const camDir = new THREE.Vector3();
-          camera.getWorldDirection(camDir);
-          kx.dragPlane.setFromNormalAndCoplanarPoint(camDir.negate(), kx.draggedPin.position);
-          if (typeof activePointers !== 'undefined') activePointers.clear();
-        }
-      });
-      window.addEventListener('pointerup', () => {
-        if (kx.draggedPin) kx.draggedPin = null;
-      });
-      document.addEventListener('DOMContentLoaded', () => {
+          updatePinGuideLines(); syncFields();
+        };
+        const updateHistoryButtons = () => {
+          if ($('kx-ar-undo')) $('kx-ar-undo').disabled = !kx.landmarkUndo.length;
+          if ($('kx-ar-redo')) $('kx-ar-redo').disabled = !kx.landmarkRedo.length;
+        };
+        const pushUndo = (snapshot = cloneLandmarks()) => {
+          kx.landmarkUndo.push(snapshot);
+          if (kx.landmarkUndo.length > 80) kx.landmarkUndo.shift();
+          kx.landmarkRedo.length = 0; updateHistoryButtons();
+        };
+        const undo = () => {
+          if (!kx.landmarkUndo.length) return;
+          kx.landmarkRedo.push(cloneLandmarks()); restoreLandmarks(kx.landmarkUndo.pop()); updateHistoryButtons();
+        };
+        const redo = () => {
+          if (!kx.landmarkRedo.length) return;
+          kx.landmarkUndo.push(cloneLandmarks()); restoreLandmarks(kx.landmarkRedo.pop()); updateHistoryButtons();
+        };
+        const syncFields = () => {
+          const p = kx.selectedPin && kx.landmarks?.[kx.selectedPin];
+          for (const axis of ['x','y','z']) {
+            const field = $('kx-ar-pos-' + axis);
+            if (field && p) field.value = Number(p[axis]).toFixed(3);
+          }
+        };
+        const setSelected = (key) => {
+          kx.selectedPin = key || null;
+          for (const [pinKey, mesh] of Object.entries(kx.pinMeshes)) {
+            mesh.scale.setScalar(pinKey === key ? 1.5 : 1);
+            mesh.material?.color.setHex(pinKey === key ? 0xffffff : (PIN_CONFIG[pinKey]?.color || 0xffffff));
+          }
+          if (kx.pinAxesHelper) { kx.pinGroup.remove(kx.pinAxesHelper); kx.pinAxesHelper = null; }
+          if (key && kx.pinMeshes[key]) {
+            const axes = new THREE.AxesHelper(0.12);
+            axes.name = 'Kinetix_Selected_Pin_Axes'; axes.renderOrder = 1000;
+            axes.position.copy(kx.pinMeshes[key].position); kx.pinGroup.add(axes); kx.pinAxesHelper = axes;
+          }
+          const label = $('kx-ar-active-pin'), cfg = key && PIN_CONFIG[key], p = key && kx.landmarks?.[key];
+          if (label && cfg && p) label.textContent = `${cfg.label}: (${p.x.toFixed(3)}, ${p.y.toFixed(3)}, ${p.z.toFixed(3)})`;
+          syncFields();
+        };
+        const updatePointer = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          if (!rect.width || !rect.height) return false;
+          kx.pointerNDC.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -(((e.clientY - rect.top) / rect.height) * 2 - 1));
+          kx.raycaster.setFromCamera(kx.pointerNDC, camera); return true;
+        };
+        const snapValue = (v) => {
+          const inc = Number($('kx-ar-increment')?.value || 0);
+          return inc > 0 ? Math.round(v / inc) * inc : v;
+        };
+        const endDrag = (e) => {
+          if (!kx.draggedPin) return;
+          if (e && kx.dragPointerId !== null && e.pointerId !== kx.dragPointerId) return;
+          kx.draggedPin.scale.setScalar(kx.selectedPin === kx.draggedPin.userData.pinKey ? 1.5 : 1);
+          kx.draggedPin = null; kx.dragPointerId = null;
+          kx.dragStartLocal = kx.dragStartWorld = kx.dragStartHit = null;
+          canvas.style.cursor = '';
+          try { if (e && canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId); } catch {}
+          updatePinGuideLines(); syncFields();
+        };
+        const onMove = (e) => {
+          if (!kx.autoRigMode || !updatePointer(e)) return;
+          kx.lastPointerMoveTime = performance.now() * 0.001;
+          if (kx.draggedPin) {
+            if (kx.dragPointerId !== e.pointerId) return;
+            e.preventDefault(); e.stopImmediatePropagation();
+            const hitWorld = new THREE.Vector3();
+            if (!kx.raycaster.ray.intersectPlane(kx.dragPlane, hitWorld)) return;
+            const key = kx.draggedPin.userData.pinKey, axis = $('kx-ar-axis')?.value || 'free';
+            const sensitivity = Number($('kx-ar-sensitivity')?.value || 1);
+            const delta = hitWorld.clone().sub(kx.dragStartHit).multiplyScalar(sensitivity);
+            if (axis !== 'free') {
+              const axisVec = new THREE.Vector3(axis === 'x' ? 1 : 0, axis === 'y' ? 1 : 0, axis === 'z' ? 1 : 0);
+              if ($('kx-ar-space')?.value === 'local') {
+                kx.pinGroup.updateMatrixWorld(true);
+                axisVec.applyQuaternion(kx.pinGroup.getWorldQuaternion(new THREE.Quaternion()));
+              }
+              delta.copy(axisVec.multiplyScalar(delta.dot(axisVec)));
+            }
+            const worldPoint = kx.dragStartWorld.clone().add(delta);
+            const finalPt = kx.pinGroup.worldToLocal(worldPoint.clone());
+            finalPt.set(snapValue(finalPt.x), snapValue(finalPt.y), snapValue(finalPt.z));
+            finalPt.y = THREE.MathUtils.clamp(finalPt.y, 0.01, TARGET_HEIGHT);
+            const cfg = PIN_CONFIG[key], sym = $('kx-ar-symmetry')?.checked ?? true;
+            if (($('kx-ar-volsnap')?.checked ?? false) && kx.staticSource?.parts) {
+              const snapped = snapPointToLocalMeshVolume(kx.staticSource.parts, finalPt, 0.055);
+              finalPt.lerp(snapped, 0.72);
+            }
+            if (!cfg?.mirror && sym) finalPt.x = 0;
+            kx.landmarks[key].copy(finalPt); kx.draggedPin.position.copy(finalPt);
+            if (cfg?.mirror && sym && kx.landmarks[cfg.mirror]) {
+              kx.landmarks[cfg.mirror].set(-finalPt.x, finalPt.y, finalPt.z);
+              kx.pinMeshes[cfg.mirror]?.position.copy(kx.landmarks[cfg.mirror]);
+            }
+            if (kx.pinAxesHelper) kx.pinAxesHelper.position.copy(finalPt);
+            updatePinGuideLines();
+            const label = $('kx-ar-active-pin');
+            if (label && cfg) label.textContent = `${cfg.label}: (${finalPt.x.toFixed(3)}, ${finalPt.y.toFixed(3)}, ${finalPt.z.toFixed(3)})`;
+            syncFields(); return;
+          }
+          const hits = kx.raycaster.intersectObjects(Object.values(kx.pinMeshes).filter(m => m.visible), false);
+          const hit = hits.find(h => h.object.visible);
+          for (const mesh of Object.values(kx.pinMeshes)) if (mesh.userData.pinKey !== kx.selectedPin) mesh.scale.setScalar(1);
+          if (hit) {
+            const key = hit.object.userData.pinKey;
+            if (key !== kx.selectedPin) hit.object.scale.setScalar(1.25);
+            canvas.style.cursor = 'grab';
+            const cfg = PIN_CONFIG[key], p = kx.landmarks?.[key], label = $('kx-ar-active-pin');
+            if (label && cfg && p) label.textContent = `Hover: ${cfg.label} (${p.x.toFixed(3)}, ${p.y.toFixed(3)}, ${p.z.toFixed(3)})`;
+          } else canvas.style.cursor = '';
+        };
+        const onDown = (e) => {
+          if (!kx.autoRigMode || (e.pointerType === 'mouse' && e.button !== 0) || !updatePointer(e)) return;
+          const hits = kx.raycaster.intersectObjects(Object.values(kx.pinMeshes).filter(m => m.visible), false);
+          if (!hits.length) return;
+          const pin = hits[0].object, key = pin.userData.pinKey;
+          if (!key || !kx.landmarks?.[key]) return;
+          e.preventDefault(); e.stopImmediatePropagation(); setSelected(key); pushUndo();
+          kx.draggedPin = pin; kx.dragPointerId = e.pointerId; pin.scale.setScalar(1.65);
+          canvas.style.cursor = 'grabbing'; kx.pinGroup.updateMatrixWorld(true);
+          const pinWorld = pin.getWorldPosition(new THREE.Vector3()), camDir = camera.getWorldDirection(new THREE.Vector3());
+          kx.dragPlane.setFromNormalAndCoplanarPoint(camDir, pinWorld);
+          const hitWorld = new THREE.Vector3();
+          if (!kx.raycaster.ray.intersectPlane(kx.dragPlane, hitWorld)) { kx.draggedPin = null; kx.dragPointerId = null; return; }
+          kx.dragStartLocal = kx.landmarks[key].clone(); kx.dragStartWorld = pinWorld.clone(); kx.dragStartHit = hitWorld.clone();
+          try { canvas.setPointerCapture(e.pointerId); } catch {}
+        };
+        canvas.addEventListener('pointerdown', onDown, { capture: true, passive: false });
+        canvas.addEventListener('pointermove', onMove, { capture: true, passive: false });
+        canvas.addEventListener('pointerup', endDrag, { capture: true });
+        canvas.addEventListener('pointercancel', endDrag, { capture: true });
+        canvas.addEventListener('lostpointercapture', endDrag);
+        window.addEventListener('blur', () => endDrag());
+        window.addEventListener('keydown', (e) => {
+          if (!kx.autoRigMode) return;
+          const target = e.target;
+          if (target && /INPUT|TEXTAREA|SELECT/.test(target.tagName)) return;
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+            e.preventDefault(); e.shiftKey ? redo() : undo();
+          } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+            e.preventDefault(); redo();
+          } else if (e.key === 'Escape') {
+            endDrag();
+          }
+        });
+        $('kx-ar-undo')?.addEventListener('click', undo);
+        $('kx-ar-redo')?.addEventListener('click', redo);
+        $('kx-ar-reset-pins')?.addEventListener('click', () => {
+          if (!kx.initialLandmarks) return;
+          pushUndo(); restoreLandmarks(kx.initialLandmarks);
+          if (typeof showToast === 'function') showToast('Joint landmarks reset to detected starting positions.');
+        });
+        for (const axis of ['x','y','z']) $('kx-ar-pos-' + axis)?.addEventListener('change', (e) => {
+          const key = kx.selectedPin, value = Number(e.target.value);
+          if (!key || !kx.landmarks?.[key] || !Number.isFinite(value)) return syncFields();
+          pushUndo(); kx.landmarks[key][axis] = axis === 'y' ? THREE.MathUtils.clamp(value, 0.01, TARGET_HEIGHT) : value;
+          kx.pinMeshes[key]?.position.copy(kx.landmarks[key]);
+          const cfg = PIN_CONFIG[key];
+          if (($('kx-ar-symmetry')?.checked ?? true) && cfg?.mirror && kx.landmarks[cfg.mirror]) {
+            kx.landmarks[cfg.mirror].set(-kx.landmarks[key].x, kx.landmarks[key].y, kx.landmarks[key].z);
+            kx.pinMeshes[cfg.mirror]?.position.copy(kx.landmarks[cfg.mirror]);
+          }
+          updatePinGuideLines(); syncFields();
+        });
+        updateHistoryButtons();
+        return { setSelected, syncFields, endDrag };
+      })();
+
+      (() => {
+        const refreshDetectedPins = (toastMsg) => {
+          if (!kx.staticSource) return;
+          const d = analyzeHumanoidAnatomy(kx.staticSource.parts);
+          kx.landmarks = d.landmarks;
+          kx.initialLandmarks = Object.fromEntries(Object.entries(d.landmarks).map(([key, value]) => [key, value.clone()]));
+          kx.landmarkUndo = [];
+          kx.landmarkRedo = [];
+          buildLandmarkPins(kx.landmarks);
+          const badge = document.getElementById('kx-ar-confidence-badge');
+          if (badge) badge.textContent = `ESTIMATED · ${d.poseLabel} · REVIEW PINS`;
+          if (typeof showToast === 'function' && toastMsg) showToast(toastMsg(d));
+        };
+
+        document.getElementById('kx-ar-auto-orient')?.addEventListener('click', () => {
+          if (!kx.staticSource) return;
+          const info = detectAndNormalizeFrontOrientation(kx.staticSource.parts);
+          if (info.appliedYawDeg && kx.staticSource.liveObj) {
+            kx.staticSource.liveObj.rotation.y += THREE.MathUtils.degToRad(info.appliedYawDeg);
+            kx.staticSource.liveObj.updateMatrixWorld(true);
+            const b = new THREE.Box3().setFromObject(kx.staticSource.liveObj);
+            if (!b.isEmpty()) {
+              const c = b.getCenter(new THREE.Vector3());
+              kx.staticSource.liveObj.position.x -= c.x;
+              kx.staticSource.liveObj.position.z -= c.z;
+              kx.staticSource.liveObj.position.y -= b.min.y;
+              kx.staticSource.liveObj.updateMatrixWorld(true);
+            }
+          }
+          refreshDetectedPins((d) => `Auto-oriented +Z front (${info.appliedYawDeg}° adjustment) & snapped 15 pins (${d.poseLabel})`);
+        });
+
         document.getElementById('kx-ar-rot90')?.addEventListener('click', () => {
           if (!kx.staticSource) return;
-          const m = new THREE.Matrix4().makeRotationY(Math.PI / 2);
-          kx.staticSource.parts.forEach(p => p.geometry.applyMatrix4(m));
-          const d = analyzeHumanoidAnatomy(kx.staticSource.parts);
-          kx.landmarks = d.landmarks;
-          buildLandmarkPins(kx.landmarks);
-          if (typeof showToast === 'function') showToast('Rotated static mesh 90° & re-snapped pins.');
+          applyYawToAutoRigStaticAndLive(Math.PI / 2);
+          refreshDetectedPins(() => 'Rotated mesh & pins 90° and re-detected all joints.');
         });
+
         document.getElementById('kx-ar-flip')?.addEventListener('click', () => {
           if (!kx.staticSource) return;
-          const m = new THREE.Matrix4().makeRotationY(Math.PI);
-          kx.staticSource.parts.forEach(p => p.geometry.applyMatrix4(m));
-          const d = analyzeHumanoidAnatomy(kx.staticSource.parts);
-          kx.landmarks = d.landmarks;
-          buildLandmarkPins(kx.landmarks);
-          if (typeof showToast === 'function') showToast('Flipped front/back 180° & re-snapped pins.');
+          applyYawToAutoRigStaticAndLive(Math.PI);
+          refreshDetectedPins(() => 'Flipped front/back 180° and re-detected all joints.');
         });
+
         document.getElementById('kx-ar-snap')?.addEventListener('click', () => {
-          if (!kx.staticSource) return;
-          const d = analyzeHumanoidAnatomy(kx.staticSource.parts);
-          kx.landmarks = d.landmarks;
-          buildLandmarkPins(kx.landmarks);
-          if (typeof showToast === 'function') showToast(`Re-snapped silhouette pins (${d.poseLabel}).`);
+          refreshDetectedPins((d) => `Landmarks re-estimated (${d.poseLabel}). Review pins before rigging.`);
         });
+
+        document.getElementById('kx-ar-xray')?.addEventListener('change', () => {
+          if (kx.autoRigMode && kx.landmarks) buildLandmarkPins(kx.landmarks);
+        });
+
+        document.querySelectorAll('[data-kx-focus-pin]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const key = chip.getAttribute('data-kx-focus-pin');
+            const mesh = kx.pinMeshes[key];
+            if (!mesh) return;
+            pinEdit.setSelected(key);
+            mesh.scale.setScalar(1.65);
+            const cfg = PIN_CONFIG[key];
+            const activePinLbl = document.getElementById('kx-ar-active-pin');
+            if (activePinLbl && cfg) {
+              const p = kx.landmarks?.[key] || mesh.position;
+              activePinLbl.textContent = `Selected: ${cfg.label} (${p.x.toFixed(3)}, ${p.y.toFixed(3)}, ${p.z.toFixed(3)})`;
+            }
+          });
+        });
+
         document.getElementById('kx-ar-cancel')?.addEventListener('click', () => {
           kx.autoRigMode = false;
           clearLandmarkPins();
           document.getElementById('kinetix-autorig-bar')?.classList.add('hidden');
         });
+
         document.getElementById('kx-ar-generate')?.addEventListener('click', () => {
-          generate19BoneAutoRig();
-          if (typeof sync3DRigAndCamera === 'function') sync3DRigAndCamera();
-          if (typeof updateHUD === 'function') updateHUD();
+          const rigged = generate19BoneAutoRig();
+          if (rigged) {
+            if (typeof sync3DRigAndCamera === 'function') sync3DRigAndCamera();
+            if (typeof updateHUD === 'function') updateHUD();
+          }
         });
-      });
+      })();
+
       function renderInspectorSectionHtml() {
         const motionBtns = Object.entries(MOTION_META).map(([key, meta]) => {
           const active = kx.activeMotion === key ? 'border-sky-300 bg-sky-400/20 text-white' : 'border-white/10 bg-white/5 text-white/75 hover:bg-white/10';
@@ -21692,7 +22360,9 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
             </div>
             <div class="v32-subpanel">
               <div class="v32-subpanel-title"><span>Human Behavior Engine &amp; Mesh Diagnostics</span></div>
+              <p class="text-[10px] leading-relaxed text-white/55 mb-2">Always-on mode continuously layers subtle breathing, balanced weight shifts and natural gaze on the idle pose. Eye blinking is enabled only when the model provides compatible blink morph targets. A compatible humanoid rig is required; static meshes cannot be animated by this rig.</p>
               <div class="flex flex-wrap gap-1.5">
+                <button type="button" id="btn-kx-auto-life" class="pose-layer-chip ${kx.autoHumanLife ? 'is-locked' : ''}">${kx.autoHumanLife ? '●' : '○'} Always-on Human Life ${kx.autoHumanLife ? 'ON' : 'OFF'}</button>
                 <button type="button" data-kx-beh="breathing" class="pose-layer-chip ${kx.behavior.breathing ? 'is-locked' : ''}">Breathing ${kx.behavior.breathing ? 'ON' : 'OFF'}</button>
                 <button type="button" data-kx-beh="lookAt" class="pose-layer-chip ${kx.behavior.lookAt ? 'is-locked' : ''}">Gaze Look-At ${kx.behavior.lookAt ? 'ON' : 'OFF'}</button>
                 <button type="button" data-kx-beh="sway" class="pose-layer-chip ${kx.behavior.sway ? 'is-locked' : ''}">Weight Sway ${kx.behavior.sway ? 'ON' : 'OFF'}</button>
@@ -21722,6 +22392,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
         container.querySelectorAll('[data-kx-motion]').forEach((btn) => {
           btn.addEventListener('click', () => {
             kx.enabled = true;
+            if (btn.dataset.kxMotion !== 'idle') kx.autoHumanLife = false;
             setMotionClip(btn.dataset.kxMotion, true);
             rerenderFn();
           });
@@ -21736,6 +22407,20 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
         });
         container.querySelector('#kx-sl-armspace')?.addEventListener('input', (e) => {
           kx.armSpaceDeg = parseFloat(e.target.value) || 0;
+          rerenderFn();
+        });
+        container.querySelector('#btn-kx-auto-life')?.addEventListener('click', () => {
+          kx.autoHumanLife = !kx.autoHumanLife;
+          if (kx.autoHumanLife) {
+            kx.enabled = !!kx.rigData;
+            kx.playing = true;
+            kx.activeMotion = 'idle';
+            kx.time = 0;
+            kx.blendElapsed = kx.blendDuration;
+            kx.faceScanDone = false;
+            kx.nextBlinkAt = 2.8;
+            kx.blinkStartedAt = -1;
+          }
           rerenderFn();
         });
         container.querySelectorAll('[data-kx-beh]').forEach((btn) => {
@@ -21758,7 +22443,8 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
           rerenderFn();
         });
         container.querySelector('#btn-kx-autorig-active')?.addEventListener('click', () => {
-          const srcObj = kx.targetObject || customCharacterMount;
+          const visibleChild = customCharacterMount?.children?.find(c => c.visible) || customCharacterMount?.children?.[0];
+          const srcObj = (kx.targetObject && kx.targetObject.visible) ? kx.targetObject : (visibleChild || customCharacterMount);
           if (prepareAutoRigFromObject(srcObj, state.activeProjectName || 'Uploaded_Model')) {
             if (typeof closeDrawer === 'function') closeDrawer();
           } else if (typeof showToast === 'function') {
@@ -21797,7 +22483,7 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
       requestAnimationFrame(animate);
     }
     bootStudio().catch(err => {
-      console.error('[Prompto 4.0 Studio Boot]', err);
+      console.error('[Prompto 4.1 Studio Boot]', err);
       try {
         captureHistory();
         sync3DRigAndCamera();
@@ -21816,12 +22502,11 @@ document.getElementById('btn-hud-reset').addEventListener('click', () => {
 </html>
 
 <!--
-PROMPTO 4.0 SOURCE INTEGRITY REVIEW
-- Original application source preserved; no feature code removed.
-- HTML document closing tags verified.
-- Inline JavaScript module syntax checked successfully with Node.js.
-- Static duplicate-ID scan completed; no duplicate literal IDs found.
-- Garment Selection markup, renderer and event-binding section verified present.
-- SHA-256 of preserved source: f98ce4b746f2f69b20b2707046dce0182836aa6223b6cc1b824c359a145cc7f6
-Note: This is a static source review, not a full browser/device runtime certification.
+PROMPTO 4.1 LOGIC UPDATE
+- Rejects selections containing more than one primary 3D model file; companion files remain supported.
+- Keeps mandatory single-human validation for character slots.
+- Makes the auto-run preference control auto-activation only; it cannot bypass the one-human gate.
+- Removes misleading AI-lock percentages from heuristic landmark estimation.
+- JavaScript module syntax and static HTML structure checked after patching.
+- Browser/device runtime and remote-asset CORS behavior still depend on the user's environment.
 -->

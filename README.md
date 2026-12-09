@@ -1,115 +1,111 @@
 <div align="center">
 
-# 🎬 Prompto 4.0
-### Kinetix Biomechanical Pose, 3D Wardrobe & Camera-Locked Prompt Studio
+# Prompto 4.1
+### Kinetix · Biomechanical Pose & Wardrobe Studio
 
-[![Version](https://img.shields.io/badge/Version-4.0.0-38bdf8?style=for-the-badge)](index.html)
-[![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
-[![Single File](https://img.shields.io/badge/Architecture-Single_HTML-10b981?style=for-the-badge)](index.html)
-[![Storage](https://img.shields.io/badge/Storage-IndexedDB_%2B_Cloud-8b5cf6?style=for-the-badge)](#)
+**A browser-based 3D character workspace for model inspection, rigging, posing, wardrobe configuration and prompt authoring.**
 
-<br />
-
-<img src="https://placehold.co/1200x600/0b0f19/38bdf8?text=Prompto+4.0+%E2%80%94+3D+Viewport+%26+Kinetix+Studio+Preview" alt="Prompto 4.0 Hero Preview" width="100%" />
-
-**Zero-build, single-file 3D studio for posing, auto-rigging, styling, and compiling camera-locked AI prompts.**
+![Version](https://img.shields.io/badge/version-4.1-0ea5e9?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Web%20%2F%20WebGL-334155?style=flat-square)
+![Runtime](https://img.shields.io/badge/runtime-Three.js-111827?style=flat-square)
 
 </div>
 
----
+![Prompto studio overview](docs/images/prompto-overview.svg)
 
-## 📸 Visual Feature Showcase
+> The illustration above is a conceptual product graphic, not a captured application screenshot.
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://placehold.co/600x340/101827/7dd3fc?text=Kinetix+19-Bone+Auto-Rig+%26+Pins" alt="Kinetix Auto-Rig" width="100%" />
-      <br />
-      <strong>🦴 Kinetix 19-Bone Auto-Rig</strong>
-      <br />
-      <sub>Drag 3D joint pins · Laplacian skinning · 12 motions · 30 FPS GLB export</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://placehold.co/600x340/101827/a7f3d0?text=224-Pose+Biomechanical+Encyclopaedia" alt="Pose Studio" width="100%" />
-      <br />
-      <strong>🧘 224-Pose Encyclopaedia</strong>
-      <br />
-      <sub>16 categories · 13-axis kinematics · Weighted pose blender · L/R hand studio</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://placehold.co/600x340/101827/fde68a?text=Parametric+Anatomy+%26+Global+Wardrobe" alt="Wardrobe Studio" width="100%" />
-      <br />
-      <strong>👗 Parametric Anatomy &amp; Wardrobe</strong>
-      <br />
-      <sub>120-piece tracks · Biometric telemetry · Textile GSM physics · Global heritage</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://placehold.co/600x340/101827/c4b5fd?text=Camera-Locked+Multi-Engine+Prompts" alt="Prompt Compiler" width="100%" />
-      <br />
-      <strong>🧠 Camera-Locked Prompt Engine</strong>
-      <br />
-      <sub>Flux.1 · Midjourney v6 · SDXL · Imagen 3 · ComfyUI JSON · Reference Edit</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://placehold.co/600x340/101827/f9a8d4?text=3D+Asset+Control+Center+%26+Cloud+Vault" alt="Asset Manager" width="100%" />
-      <br />
-      <strong>📦 3D Asset &amp; Cloud Vault</strong>
-      <br />
-      <sub>FBX / GLB / OBJ / USDZ · Sketchfab Embeds · Drive / OneDrive / Dropbox sync</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://placehold.co/600x340/101827/fdba74?text=World+Sets%2C+Airflow+%26+Optics" alt="World & Optics" width="100%" />
-      <br />
-      <strong>🌪️ World Sets, Airflow &amp; Optics</strong>
-      <br />
-      <sub>360° + Nadir (-85°) orbit · Wind vector physics · Exposure triangle · 240 FPS</sub>
-    </td>
-  </tr>
-</table>
+## What it does
 
----
+- **3D asset intake** — local files and HTTP(S) model URLs.
+- **Single-human workflow** — validates character slots for one human-like figure.
+- **Kinetix rigging** — 19-bone auto-rig workflow and 13-axis kinematics.
+- **Pose library** — 224 pose entries across categorized pose workflows.
+- **Motion synthesis** — 12 built-in motion presets with behavior layers.
+- **Wardrobe & anatomy** — configurable appearance, garment and body descriptors.
+- **Prompt compiler** — Universal, Flux.1 Dev, Midjourney v6, SDXL/Pony and Imagen 3 formats.
+- **Asset vault** — IndexedDB storage, optional OPFS/folder mirroring and backup export.
+- **3D output** — animated GLB export and studio/asset backup options.
 
-## ✨ Core Features
+## Workflow
 
-| Module | Highlights |
-| :--- | :--- |
-| **🎥 3D Viewport** | 360° orbit, `-85°` nadir access, 24–135mm focal lens, 240 Hz VSync, Cinema HUD (`H`) |
-| **🦴 Kinetix Rigging** | Auto-rig static meshes, 13-axis quaternion retargeting, skin weight heatmap, keyframe timeline |
-| **🧍 Identity & Body** | Parametric sliders, BMI/WHR telemetry, cup-to-bust auto-sync, FACS expression presets |
-| **🧵 Wardrobe Lab** | Global traditional & couture catalogs, color harmony trim, drape/GSM rheology, 18+ safety gates |
-| **📦 Asset Manager** | Local/URL 3D imports, single-human auto-extractor, IndexedDB/OPFS + Portable HTML export |
-| **🧠 Prompt Compiler** | Exact 3D azimuth/elevation lock, smart negatives, multi-camera shot sheets, image palette extractor |
-| **⚙️ Pro Ops Suite** | Command Palette (`Ctrl+K`), IF-THEN rules, 20-rule diagnostics, diff audit trail, offline queue |
+![Prompto workflow](docs/images/workflow.svg)
 
----
+1. Import one primary model (add companion files when required).
+2. Validate and inspect the mesh, materials and skeleton.
+3. Retarget a compatible rig or prepare the model for Kinetix auto-rigging.
+4. Configure pose, motion, wardrobe, camera and environment.
+5. Compile a prompt or export supported assets/backups.
 
-## 🚀 Quick Start
+## Supported model formats
 
-```bash
-# 1. Clone or download index.html
-# 2. Open directly in any modern WebGL browser (Chrome, Edge, Safari, Firefox)
-open index.html
+| Format | Extension |
+|---|---|
+| glTF Binary / glTF | `.glb`, `.gltf` |
+| Autodesk FBX | `.fbx` |
+| Wavefront OBJ | `.obj` |
+| Stereolithography | `.stl` |
+| 3D Manufacturing Format | `.3mf` |
+| Universal Scene Description | `.usdz` |
+| Polygon File Format | `.ply` |
+| COLLADA | `.dae` |
+| 3D Studio | `.3ds` |
+
+Companion files can be used for dependencies such as OBJ material/texture files. URL imports must point to a supported model extension; remote hosting must permit browser access (CORS).
+
+## Rigging & animation notes
+
+- Existing humanoid skeletons can be mapped/retargeted where supported (including common Mixamo, Rigify, VRM and Unreal-style naming patterns).
+- Auto-rigging estimates anatomical landmarks from mesh geometry. **Review and correct estimated landmarks before generating the rig.**
+- Static meshes can be displayed and transformed, but cannot be articulated by the humanoid rig until a usable skeleton/rig is available.
+- Breathing, gaze, weight sway, clavicle flow and floor grounding depend on a compatible humanoid rig. Eye blinking additionally requires compatible blink morph targets.
+- A 19-bone schema is the application's target rig structure; it does not guarantee perfect deformation on every topology.
+
+## Run locally
+
+1. Download or clone this project.
+2. Keep `index.html` and the `docs/` directory together.
+3. Open `index.html` in a modern desktop browser with WebGL enabled.
+4. Allow network access for the external libraries and fonts loaded by the page.
+5. Open the asset manager and import a model or enter a supported model URL.
+
+**Recommended:** serve the folder from `localhost` (for example, `python -m http.server 8000`) rather than relying on `file://`. Some browser APIs, folder access and storage capabilities require a secure context (`localhost` or HTTPS).
+
+## Data & compatibility
+
+- Asset records are stored in browser IndexedDB; OPFS and linked-folder mirroring are optional where supported.
+- Browser storage is not a substitute for backups. Clearing site data can remove locally stored assets.
+- Use the built-in JSON backup or self-contained HTML export to preserve work.
+- Folder linking, persistent storage, remote URL loading and large-model performance vary by browser, device, permissions and hosting configuration.
+- The page loads Three.js modules and supporting libraries from CDNs; an offline-first deployment requires bundling those dependencies separately.
+
+## Technology
+
+- HTML, CSS and JavaScript
+- [Three.js](https://threejs.org/) for the WebGL 3D scene and model loaders/exporters
+- [Tailwind CSS](https://tailwindcss.com/) CDN
+- Google Fonts: Inter and JetBrains Mono
+
+## Project structure
+
+```text
+.
+├── index.html
+├── README.md
+└── docs/
+    └── images/
+        ├── prompto-overview.svg
+        └── workflow.svg
 ```
 
-*(No build step, no Node.js server, no external dependencies required.)*
+## Important scope
 
----
-
-## ⌨️ Hotkeys
-
-| Key | Action | Key | Action |
-| :--- | :--- | :--- | :--- |
-| `1` – `4` | Switch Studio Domains | `Space` | Toggle 360° Turntable |
-| `I` | Open / Close Inspector | `F` | Toggle Stage Pedestal |
-| `Ctrl+K` | Command Palette | `H` | Cinema Clean View |
-| `Ctrl+Z` / `Y` | Undo / Redo | `?` | Workspace Guide |
+Prompto is a **3D authoring and prompt-preparation tool**, not a full physics-based human simulator or a universal one-click rigging solution. Results depend on model topology, scale, orientation, skeleton quality, materials, browser support and available GPU resources. The single-human validation and auto-rigging workflow are heuristic and should be reviewed before production use.
 
 ---
 
 <div align="center">
-<sub>Replace the <code>placehold.co</code> URLs above with screenshots from your <code>index.html</code> viewport to customize your repository.</sub>
+
+**Prompto 4.1 · Build, pose, inspect and author.**
+
 </div>
