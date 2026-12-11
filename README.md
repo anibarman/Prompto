@@ -96,7 +96,7 @@ Zero build step. Zero backend required.
 
 ```bash
 # 1. Open directly in any modern WebGL2 browser
-open Prompto.html
+open index.html
 
 # — or serve locally for full ES Module / File System Access support —
 npx serve .
