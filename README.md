@@ -1,7 +1,14 @@
 <div align="center">
 
 <!-- HERO BANNER -->
-![Prompto Demo](assets/Prompto.gif)
+
+<img
+  src="assets/Prompto.gif"
+  alt="Prompto Full-Screen Demo"
+  width="100%"
+  style="display:block; width:100%; max-width:100%; height:auto; margin:0; padding:0;"
+/>
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:07090c,50:0f172a,100:0284c7&height=210&section=header&text=PROMPTO&fontSize=68&fontColor=f8fafc&fontAlignY=38&desc=Interactive%203D%20Character%20%E2%80%A2%20Wardrobe%20%E2%80%A2%20Auto-Rig%20%E2%80%A2%20Prompt%20Studio&descAlignY=65&descColor=7dd3fc" width="100%" alt="Prompto Studio Banner" />
 
 <p>
